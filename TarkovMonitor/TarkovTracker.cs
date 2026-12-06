@@ -1884,23 +1884,45 @@ namespace TarkovMonitor
                 };
                 Progress.data.tasksProgress.Add(storedStatus);
             }
-            if (status == TaskStatus.Finished && !storedStatus.complete)
+            storedStatus.complete = status == TaskStatus.Finished;
+            storedStatus.failed = status == TaskStatus.Failed;
+            storedStatus.invalid = false;
+            storedStatus.active = status == TaskStatus.Started;
+        }
+
+        internal static TaskStatus GetTaskStatus(ProgressResponseTask? task) => task switch
+        {
+            { failed: true } => TaskStatus.Failed,
+            { complete: true } => TaskStatus.Finished,
+            { active: true, invalid: false } => TaskStatus.Started,
+            _ => TaskStatus.None,
+        };
+
+        private static readonly SemaphoreSlim taskWriteGate = new(1, 1);
+
+        private static async Task SendOrderedTaskStatus(ActiveRequest request, string questId, TaskStatus status)
+        {
+            await taskWriteGate.WaitAsync(request.CancellationToken);
+            try
             {
-                storedStatus.complete = true;
-                storedStatus.failed = false;
-                storedStatus.invalid = false;
+                lock (stateLock)
+                {
+                    if (!IsCurrent(request))
+                    {
+                        throw new InvalidOperationException("Tarkov Tracker profile changed before the task update could be sent");
+                    }
+                    if (status == TaskStatus.Started &&
+                        (!Progress.meta.supportsTaskAcceptance ||
+                         GetTaskStatus(Progress.data.tasksProgress.Find(task => task.id == questId)) == TaskStatus.Started))
+                    {
+                        return;
+                    }
+                }
+                await SendTaskStatus(request, questId, status);
             }
-            if (status == TaskStatus.Failed && !storedStatus.failed)
+            finally
             {
-                storedStatus.complete = false;
-                storedStatus.failed = true;
-                storedStatus.invalid = false;
-            }
-            if (status == TaskStatus.Started && (storedStatus.failed || storedStatus.invalid || storedStatus.complete))
-            {
-                storedStatus.complete = false;
-                storedStatus.failed = false;
-                storedStatus.invalid = false;
+                taskWriteGate.Release();
             }
         }
 
@@ -1950,7 +1972,7 @@ namespace TarkovMonitor
             EftSessionMode? expectedSessionMode = null,
             string? expectedAccountId = null)
         {
-            await SendTaskStatus(
+            await SendOrderedTaskStatus(
                 CaptureActiveRequest(expectedProfileId, expectedSessionMode, expectedAccountId),
                 questId,
                 status);
@@ -1964,7 +1986,7 @@ namespace TarkovMonitor
             string? expectedAccountId = null)
         {
             var request = CaptureActiveRequest(expectedProfileId, expectedSessionMode, expectedAccountId);
-            await SendTaskStatus(request, questId, TaskStatus.Finished);
+            await SendOrderedTaskStatus(request, questId, TaskStatus.Finished);
             try
             {
                 lock (stateLock)
@@ -2018,27 +2040,13 @@ namespace TarkovMonitor
                 expectedAccountId);
         }
 
-        public static async Task<string> SetTaskStarted(
+        public static Task<string> SetTaskStarted(
             string questId,
             string? expectedProfileId = null,
             EftSessionMode? expectedSessionMode = null,
             string? expectedAccountId = null)
         {
-            ActiveRequest request;
-            bool shouldWrite;
-            lock (stateLock)
-            {
-                request = CaptureActiveRequest(expectedProfileId, expectedSessionMode, expectedAccountId);
-                shouldWrite = Progress.data.tasksProgress.Any(taskStatus => taskStatus.id == questId && taskStatus.failed);
-            }
-
-            if (!shouldWrite)
-            {
-                return "task not marked as failed";
-            }
-
-            await SendTaskStatus(request, questId, TaskStatus.Started);
-            return "success";
+            return SetTaskStatus(questId, TaskStatus.Started, expectedProfileId, expectedSessionMode, expectedAccountId);
         }
 
         public static async Task<string> SetTaskStatuses(
@@ -2069,6 +2077,16 @@ namespace TarkovMonitor
             List<TaskStatusBody> body = new();
             foreach (var kvp in statuses)
             {
+                if (kvp.Value == TaskStatus.Started)
+                {
+                    lock (stateLock)
+                    {
+                        if (!IsCurrent(request) || !Progress.meta.supportsTaskAcceptance)
+                        {
+                            continue;
+                        }
+                    }
+                }
                 TaskStatusBody status = TaskStatusBody.From(kvp.Value);
                 status.id = kvp.Key;
                 body.Add(status);
@@ -2077,6 +2095,10 @@ namespace TarkovMonitor
             {
                 throw new Exception("Tarkov Tracker profile changed before task updates could be sent");
             }
+            if (body.Count == 0)
+            {
+                return "success";
+            }
             try
             {
                 await request.Api.SetTaskStatuses(body, Bearer(request.Token), request.CancellationToken);
@@ -2084,9 +2106,9 @@ namespace TarkovMonitor
                 {
                     if (IsCurrent(request))
                     {
-                        foreach (var kvp in statuses)
+                        foreach (var sentTask in body)
                         {
-                            SyncStoredStatus(kvp.Key, kvp.Value);
+                            SyncStoredStatus(sentTask.id!, statuses[sentTask.id!]);
                         }
                     }
                 }
@@ -2367,6 +2389,7 @@ namespace TarkovMonitor
             public bool complete { get; set; }
             public bool invalid { get; set; }
             public bool failed { get; set; }
+            public bool? active { get; set; }
         }
         public class ProgressResponseHideoutModules    
         {
@@ -2375,6 +2398,7 @@ namespace TarkovMonitor
         }
         public class ProgressResponseMeta
         {
+            public bool supportsTaskAcceptance { get; set; }
             public string self { get; set; }
         }
         public class TaskStatusBody
@@ -2388,6 +2412,7 @@ namespace TarkovMonitor
             public static TaskStatusBody Completed => new("completed");
             public static TaskStatusBody Uncompleted => new("uncompleted");
             public static TaskStatusBody Failed => new("failed");
+            public static TaskStatusBody Active => new("active");
             public static TaskStatusBody From(TaskStatus code)
             {
                 if (code == TaskStatus.Finished)
@@ -2398,7 +2423,7 @@ namespace TarkovMonitor
                 {
                     return TaskStatusBody.Failed;
                 }
-                return TaskStatusBody.Uncompleted;
+                return code == TaskStatus.Started ? TaskStatusBody.Active : TaskStatusBody.Uncompleted;
             }
             public static TaskStatusBody From(MessageType messageType)
             {

@@ -240,30 +240,18 @@
                 }
                 foreach (var kvp in observedTasks)
                 {
-                    if (kvp.Value == TarkovMonitor.TaskStatus.Started)
-                    {
-                        continue;
-                    }
                     var task = historicalTasks.Find((t) => t.id == kvp.Key);
                     if (task == null)
                     {
                         continue;
                     }
                     totalTasks++;
-                    TarkovMonitor.TaskStatus savedTaskStatus = TarkovMonitor.TaskStatus.None;
-                    var taskProgress = trackerLease.Progress.data.tasksProgress.Find((prog) => prog.id == kvp.Key);
-                    if (taskProgress != null)
-                    {
-                        if (taskProgress.failed)
-                        {
-                            savedTaskStatus = TarkovMonitor.TaskStatus.Failed;
-                        }
-                        if (taskProgress.complete)
-                        {
-                            savedTaskStatus = TarkovMonitor.TaskStatus.Finished;
-                        }
-                    }
-                    if (kvp.Value == savedTaskStatus)
+                    var taskProgress = trackerLease.Progress.data.tasksProgress.Find(prog => prog.id == kvp.Key);
+                    var savedTaskStatus = TarkovTracker.GetTaskStatus(taskProgress);
+                    if (kvp.Value == savedTaskStatus ||
+                        (kvp.Value == TarkovMonitor.TaskStatus.Started &&
+                         (!trackerLease.Progress.meta.supportsTaskAcceptance ||
+                          savedTaskStatus is TarkovMonitor.TaskStatus.Finished or TarkovMonitor.TaskStatus.Failed)))
                     {
                         continue;
                     }
