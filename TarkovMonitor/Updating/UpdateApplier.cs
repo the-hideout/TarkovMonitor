@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 
 namespace TarkovMonitor.Updating
@@ -28,6 +29,7 @@ namespace TarkovMonitor.Updating
             }
 
             var options = ParseArguments(args);
+            CultureInfo.CurrentUICulture = options.Language;
             var log = new StringBuilder();
             try
             {
@@ -58,11 +60,11 @@ namespace TarkovMonitor.Updating
         {
             if (options.SourceDirectory == null || options.TargetDirectory == null)
             {
-                throw new ArgumentException("The updater was started without a source and target directory.");
+                throw new ArgumentException(LocalizationService.T("ApplierMissingDirectories"));
             }
             if (!Directory.Exists(options.SourceDirectory))
             {
-                throw new DirectoryNotFoundException($"The staged update is missing: {options.SourceDirectory}");
+                throw new DirectoryNotFoundException(LocalizationService.T("ApplierMissingPayload", options.SourceDirectory));
             }
 
             WaitForApplicationExit(options.ProcessId, log);
@@ -120,7 +122,7 @@ namespace TarkovMonitor.Updating
                 using var process = Process.GetProcessById(pid);
                 if (!process.WaitForExit(TimeSpan.FromSeconds(ExitWaitSeconds)))
                 {
-                    throw new TimeoutException("Tarkov Monitor did not close, so the update was not installed.");
+                    throw new TimeoutException(LocalizationService.T("ApplierExitTimeout"));
                 }
                 log.AppendLine($"Process {pid} exited.");
             }
@@ -199,6 +201,16 @@ namespace TarkovMonitor.Updating
                 var value = args[index + 1];
                 switch (args[index].ToLowerInvariant())
                 {
+                    case "--language":
+                        try
+                        {
+                            options.Language = CultureInfo.GetCultureInfo(value);
+                        }
+                        catch (CultureNotFoundException)
+                        {
+                            // Keep the system UI language for an invalid argument.
+                        }
+                        break;
                     case "--pid":
                         options.ProcessId = int.TryParse(value, out var pid) ? pid : null;
                         break;
@@ -257,6 +269,7 @@ namespace TarkovMonitor.Updating
 
         private sealed class ApplyOptions
         {
+            public CultureInfo Language { get; set; } = CultureInfo.CurrentUICulture;
             public int? ProcessId { get; set; }
             public string? SourceDirectory { get; set; }
             public string? TargetDirectory { get; set; }

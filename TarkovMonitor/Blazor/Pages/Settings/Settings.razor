@@ -1140,7 +1140,7 @@
             [nameof(AssignTarkovTrackerKeyDialog.IsReassign)] = reassign,
         };
         var dialog = await DialogService.ShowAsync<AssignTarkovTrackerKeyDialog>(
-            $"{LocalizationService.GetString(reassign ? "Reassign" : "Assign")} {key.DisplayName} {LocalizationService.GetString("ApiToken")}",
+            $"{LocalizationService.GetString(reassign ? "Reassign" : "Assign")} {key.DisplayName} {LocalizationService.GetString("APIToken")}",
             parameters,
             options);
         var result = await dialog.Result;
@@ -1384,7 +1384,7 @@
             && string.Equals(profile.ProfileId, key.ProfileId, StringComparison.Ordinal)
             && profile.SessionMode == key.SessionMode);
         var lastPlayed = savedProfile?.LastSeenUtc is { } lastSeen
-            ? lastSeen.ToLocalTime().ToString("MMM d, yyyy h:mm tt")
+            ? lastSeen.ToLocalTime().ToString("g")
             : LocalizationService.GetString("Unknown");
         var parameters = new DialogParameters
         {

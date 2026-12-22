@@ -30,13 +30,14 @@
 | Hideout stations | 藏身处工作站 | 沿用现有 |
 | Air filter | 空气过滤器 | 见决定记录（2026-11-15 起，弃用旧译"过滤吸收器"）；对应藏身处"通风"（Vents）设施耗材 |
 | Scav karma | Scav 声望 | 沿用现有 |
+| Read past logs / Read previous logs | 读取历史日志 | 菜单、对话框和提示统一使用 |
 | Session（EFT session） | 会话 | 新增 |
 | Profile | 档案 | 新增 |
 | Account | 账户 | 新增 |
 | Account ID / Profile ID | 账户 ID / 档案 ID | 新增 |
 | Mode（game mode） | 模式 | 新增 |
 | Nickname / Character name / Display name | 昵称 / 角色名 / 显示名称 | 新增 |
-| Last played | 最近游戏 | 新增 |
+| Last played | 上次游戏时间 | 新增 |
 | Screenshot | 截图 | 新增 |
 | Media session（music） | 音乐播放会话 | 新增 |
 
@@ -83,7 +84,7 @@
 | `Starting a {0} raid on {1}.` | `即将在 {1} 开始 {0} 战局` |
 | `{0} purchased {1} {2} for {3}` | `{0} 以 {3} 购买了 {1} 个 {2}` |
 | `Matching complete on {0} after {1} seconds.` | `{0} 匹配完成，耗时 {1} 秒` |
-| `Raid completed — total time in raid: {0}.` | `战局结束——本次在战局内总时长：{0}` |
+| `Raid completed — total time in raid: {0}.` | `战局结束，本次战局时长：{0}` |
 
 复数处理：英文按计数选 key（如 `DeletedOneRaidScreenshot` / `DeletedRaidScreenshots`），中文两条值相同。双复数骨架（"Found {0} {1} and updated {2} {3}."）拆成骨架 + 单/复数词条。
 

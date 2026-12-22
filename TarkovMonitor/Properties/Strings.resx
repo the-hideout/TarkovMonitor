@@ -669,6 +669,15 @@
   <data name="ReadyToInstall" xml:space="preserve">
     <value>Tarkov Monitor {0} is ready to install.</value>
   </data>
+  <data name="ApplierMissingDirectories" xml:space="preserve">
+    <value>The updater was started without a source and target directory.</value>
+  </data>
+  <data name="ApplierMissingPayload" xml:space="preserve">
+    <value>The staged update is missing: {0}</value>
+  </data>
+  <data name="ApplierExitTimeout" xml:space="preserve">
+    <value>Tarkov Monitor did not close, so the update was not installed.</value>
+  </data>
   <data name="ApplierInstallFailedIntro" xml:space="preserve">
     <value>Tarkov Monitor could not install the update, and the previous version was left in place.</value>
   </data>
@@ -716,9 +725,6 @@
   </data>
   <data name="ProfileShortId" xml:space="preserve">
     <value>Profile …{0}</value>
-  </data>
-  <data name="ApiToken" xml:space="preserve">
-    <value>API token</value>
   </data>
   <data name="CharacterName" xml:space="preserve">
     <value>Character name</value>

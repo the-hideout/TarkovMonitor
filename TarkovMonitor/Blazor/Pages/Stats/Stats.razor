@@ -95,6 +95,6 @@
     void ClearData()
     {
         var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.ExtraLarge, FullWidth = true };
-        DialogService.ShowAsync<ConfirmClearDataDialog>("Clear data?", options);
+        DialogService.ShowAsync<ConfirmClearDataDialog>(LocalizationService.GetString("ClearData"), options);
     }
 }

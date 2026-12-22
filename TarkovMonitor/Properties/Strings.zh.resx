@@ -229,7 +229,7 @@
     <value>初始设置</value>
   </data>
   <data name="ReadPastLogs" xml:space="preserve">
-    <value>读取过往日志</value>
+    <value>读取历史日志</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>语言</value>
@@ -307,7 +307,7 @@
     <value>自定义日志数据</value>
   </data>
   <data name="ReadPreviousLogs" xml:space="preserve">
-    <value>读取先前日志</value>
+    <value>读取历史日志</value>
   </data>
   <data name="OpenLogsFolder" xml:space="preserve">
     <value>打开日志文件夹</value>
@@ -319,13 +319,13 @@
     <value>如果你想为其他档案更新进度，请在游戏中激活该档案。</value>
   </data>
   <data name="ReadPreviousLogsLabel" xml:space="preserve">
-    <value>读取先前日志</value>
+    <value>读取历史日志</value>
   </data>
   <data name="ChooseStartingPointHelperText" xml:space="preserve">
     <value>选择读取日志的起始点</value>
   </data>
   <data name="SelectStartingPointDescription" xml:space="preserve">
-    <value>选择一个起始点来读取先前的日志并更新你的任务进度。从该点开始，相同档案的所有后续日志将被读取，并且该累积进度将同步到 Tarkov Tracker。</value>
+    <value>请选择读取历史日志的起点。Tarkov Monitor 会从这里开始读取同一档案的所有后续日志，汇总任务进度并同步到 Tarkov Tracker。</value>
   </data>
   <data name="WarningMessage" xml:space="preserve">
     <value>警告：如果你选择了无效的起始日期，可能会弄乱你在 Tarkov Tracker 保存的任务进度，请谨慎操作。</value>
@@ -550,7 +550,7 @@
     <value>已上报在 {0} 发现 Goons</value>
   </data>
   <data name="GoonsReportFailed" xml:space="preserve">
-    <value>Goons 上报无法提交</value>
+    <value>无法提交 Goons 目击报告</value>
   </data>
   <data name="ReportGoonsOn" xml:space="preserve">
     <value>上报在 {0} 发现的 Goons</value>
@@ -595,7 +595,7 @@
     <value>（重复出现 {0} 次）</value>
   </data>
   <data name="RaidCompletedTimeInRaid" xml:space="preserve">
-    <value>战局结束——本次在战局内总时长：{0}</value>
+    <value>战局结束，本次战局时长：{0}</value>
   </data>
   <data name="DefaultDevice" xml:space="preserve">
     <value>默认设备</value>
@@ -657,11 +657,20 @@
   <data name="ReadyToInstall" xml:space="preserve">
     <value>Tarkov Monitor {0} 已就绪，可以安装</value>
   </data>
+  <data name="ApplierMissingDirectories" xml:space="preserve">
+    <value>更新程序缺少源目录或目标目录。</value>
+  </data>
+  <data name="ApplierMissingPayload" xml:space="preserve">
+    <value>找不到已下载的更新文件：{0}</value>
+  </data>
+  <data name="ApplierExitTimeout" xml:space="preserve">
+    <value>Tarkov Monitor 未能及时关闭，更新未安装。</value>
+  </data>
   <data name="ApplierInstallFailedIntro" xml:space="preserve">
-    <value>Tarkov Monitor 无法安装更新，原版本保持不变</value>
+    <value>Tarkov Monitor 无法安装更新，原版本保持不变。</value>
   </data>
   <data name="ApplierManualDownloadHint" xml:space="preserve">
-    <value>请到发布页手动下载新版本</value>
+    <value>请前往发布页手动下载新版本。</value>
   </data>
   <data name="ApplierFailureTitle" xml:space="preserve">
     <value>Tarkov Monitor 更新失败</value>
@@ -700,10 +709,10 @@
     <value>模式</value>
   </data>
   <data name="LastPlayed" xml:space="preserve">
-    <value>最近游戏</value>
+    <value>上次游戏时间</value>
   </data>
   <data name="LastPlayedWithDate" xml:space="preserve">
-    <value>最近游戏：{0}</value>
+    <value>上次游戏时间：{0}</value>
   </data>
   <data name="ProfileLabel" xml:space="preserve">
     <value>档案</value>
@@ -716,9 +725,6 @@
   </data>
   <data name="ProfileShortId" xml:space="preserve">
     <value>档案 …{0}</value>
-  </data>
-  <data name="ApiToken" xml:space="preserve">
-    <value>API 令牌</value>
   </data>
   <data name="CharacterName" xml:space="preserve">
     <value>角色名</value>
@@ -796,7 +802,7 @@
     <value>已验证</value>
   </data>
   <data name="UnverifiedRecoveredState" xml:space="preserve">
-    <value>未验证的已恢复</value>
+    <value>已恢复但尚未验证</value>
   </data>
   <data name="VerifyOnAssign" xml:space="preserve">
     <value>分配时验证</value>
@@ -823,16 +829,16 @@
     <value>扫描档案</value>
   </data>
   <data name="ScanProfilesAria" xml:space="preserve">
-    <value>从过去的 EFT 日志扫描档案</value>
+    <value>从 EFT 历史日志中查找档案</value>
   </data>
   <data name="ScanProfilesTrail" xml:space="preserve">
-    <value>以检查过去的 EFT 日志，或用想用的档案启动 EFT。</value>
+    <value>来查找历史日志中的档案，或使用目标档案启动 EFT。</value>
   </data>
   <data name="ScanProfilesTooltip" xml:space="preserve">
-    <value>从过去的 EFT 日志读取账户、档案、模式和最近游戏信息。不会重放任务。</value>
+    <value>从 EFT 历史日志中读取账户、档案、游戏模式和上次游戏时间。扫描不会重新处理任务记录。</value>
   </data>
   <data name="ChooseAnotherEftProfile" xml:space="preserve">
-    <value>请选择另一个 EFT 档案。</value>
+    <value>请选择其他 EFT 档案。</value>
   </data>
   <data name="ChooseEftProfile" xml:space="preserve">
     <value>请选择一个 EFT 档案。</value>
@@ -859,7 +865,7 @@
     <value>该令牌将分配给所选档案。</value>
   </data>
   <data name="ScanningPastLogs" xml:space="preserve">
-    <value>正在扫描过去的 EFT 日志……</value>
+    <value>正在扫描 EFT 历史日志……</value>
   </data>
   <data name="NoMatchingProfilesLead" xml:space="preserve">
     <value>没有已保存的 {0} 档案。</value>
@@ -868,7 +874,7 @@
     <value>没有其他已保存的 {0} 档案。</value>
   </data>
   <data name="NoEftProfilesFound" xml:space="preserve">
-    <value>在过去的日志中没有找到 EFT 档案。</value>
+    <value>未在历史日志中找到 EFT 档案。</value>
   </data>
   <data name="ScanFoundSkeleton" xml:space="preserve">
     <value>发现 {0} 个{1}，更新了 {2} 条{3}</value>
@@ -1042,7 +1048,7 @@
     <value>已验证，但未分配。</value>
   </data>
   <data name="PendingDrawerRest" xml:space="preserve">
-    <value> Tarkov Monitor 会自动把一个符合条件的令牌分配给它观察到的第一个完整的 EFT 账户、档案和游戏模式。如果有多个符合条件的令牌，或者你主动解绑了令牌，请点击“分配”进行手动兜底。</value>
+    <value> 如果只有一个符合条件的令牌，Tarkov Monitor 会在首次识别出完整的 EFT 账户、档案和游戏模式信息时自动分配该令牌。如果有多个符合条件的令牌，或你曾主动解绑令牌，请点击“分配”手动指定档案。</value>
   </data>
   <data name="NoUnassignedTokenStored" xml:space="preserve">
     <value>没有存储未分配的 API 令牌。</value>
@@ -1099,7 +1105,7 @@
     <value>需要手动分配：有多个 {0} 令牌在等待。此模式已暂停自动分配。</value>
   </data>
   <data name="ReadPastLogsTitle" xml:space="preserve">
-    <value>读取过去的日志文件</value>
+    <value>读取历史日志</value>
   </data>
   <data name="ImportDialogTitle" xml:space="preserve">
     <value>导入 TarkovTracker.org API 令牌</value>
@@ -1111,10 +1117,10 @@
     <value>已导入并验证 {0} TarkovTracker.org API 令牌。它会在匹配的第一个 EFT 档案上自动分配，也可以手动分配。</value>
   </data>
   <data name="NoEftProfilesFoundScanAgain" xml:space="preserve">
-    <value>在过去的日志中没有找到 EFT 档案。请先启动一次 EFT，然后重新扫描。</value>
+    <value>未在历史日志中找到 EFT 档案。请先启动一次 EFT，再重新扫描。</value>
   </data>
   <data name="ScanOrgFoundSkeleton" xml:space="preserve">
-    <value>在过去的日志中找到 {0} 个 EFT {1}，并更新了 {2} 条已保存档案{3}</value>
+    <value>在历史日志中找到 {0} 个 EFT {1}，更新了 {2} 条档案{3}</value>
   </data>
   <data name="RecordSingular" xml:space="preserve">
     <value>记录</value>
@@ -1192,7 +1198,7 @@
     <value>已从 Tarkov Monitor 移除已验证的 {0} TarkovTracker.org API 令牌。</value>
   </data>
   <data name="RemovedUnboundToken" xml:space="preserve">
-    <value>已移除 {0} 的未分配 {1} TarkovTracker.org API 令牌。</value>
+    <value>已移除未分配的 {1} TarkovTracker.org API 令牌（{0}）。</value>
   </data>
   <data name="RemoveTokenFailed" xml:space="preserve">
     <value>无法移除 TarkovTracker.org API 令牌：{0}</value>
@@ -1384,25 +1390,25 @@
     <value>未加载 EFT 档案。</value>
   </data>
   <data name="ReadPastLogsUnavailableWhileRunning" xml:space="preserve">
-    <value>《逃离塔科夫》运行期间无法使用“读取过去的日志”。请先关闭 EFT 再导入历史任务进度。</value>
+    <value>《逃离塔科夫》运行时无法读取历史日志。请先关闭游戏，再导入任务进度。</value>
   </data>
   <data name="ReadPastLogsNotStartedRunning" xml:space="preserve">
-    <value>因《逃离塔科夫》正在运行，未开始读取过去的日志。请先关闭 EFT 再导入历史任务进度。</value>
+    <value>《逃离塔科夫》正在运行，尚未开始读取历史日志。请关闭游戏后重试。</value>
   </data>
   <data name="TrackerUnsupportedModeHistory" xml:space="preserve">
     <value>Tarkov Tracker 不支持 {0} 的历史任务进度同步，未发送任何更新。</value>
   </data>
   <data name="ReadPastLogsRequiresOrg" xml:space="preserve">
-    <value>读取过去的日志需要 TarkovTracker.org。请在设置中切换 Tarkov Tracker 服务后重试。</value>
+    <value>读取历史日志需要使用 TarkovTracker.org。请在设置中切换 Tarkov Tracker 服务后重试。</value>
   </data>
   <data name="ReadPastLogsRequiresToken" xml:space="preserve">
-    <value>读取过去的日志需要一个已验证并分配到该 EFT 档案的 {0} TarkovTracker.org API 令牌。</value>
+    <value>读取历史日志前，请先将已验证的 {0} TarkovTracker.org API 令牌分配给此 EFT 档案。</value>
   </data>
   <data name="ReadPastLogsCancelledStarted" xml:space="preserve">
-    <value>因《逃离塔科夫》已启动，读取过去的日志已取消（历史处理尚未开始）。</value>
+    <value>《逃离塔科夫》已启动，已取消读取历史日志。尚未处理任何历史记录。</value>
   </data>
   <data name="ReadPastLogsCancelledBeforeSend" xml:space="preserve">
-    <value>因《逃离塔科夫》已启动，读取过去的日志已取消（任务进度尚未发送）。</value>
+    <value>《逃离塔科夫》已启动，已取消读取历史日志。任务进度尚未发送。</value>
   </data>
   <data name="PastLogUpdatesCompileFailed" xml:space="preserve">
     <value>无法整理历史日志中的任务进度</value>
@@ -1411,10 +1417,10 @@
     <value>无法发送历史日志中的任务进度</value>
   </data>
   <data name="PastLogUpdatedTasks" xml:space="preserve">
-    <value>已更新所选日志中 {1} 个任务里的 {0} 个。</value>
+    <value>所选日志中共有 {1} 个任务，已更新其中 {0} 个。</value>
   </data>
   <data name="PastLogCheckedTasks" xml:space="preserve">
-    <value>已检查所选日志中的 {0} 个任务，Tarkov Tracker 已是最新状态。</value>
+    <value>已检查所选日志中的 {0} 个任务，任务进度无需更新。</value>
   </data>
   <data name="NoNewLogEntries" xml:space="preserve">
     <value>Tarkov Monitor 启动后暂无新日志。</value>
@@ -1441,7 +1447,7 @@
     <value>无法为此 Windows 用户保护旧版 TarkovTracker 令牌。原始值已保留。{0}</value>
   </data>
   <data name="TrackerSettingUnreadable" xml:space="preserve">
-    <value>无法读取 Tarkov Tracker 存储设置 {0}。原始值已保留，Tarkov Monitor 不会覆盖它。在设置修复前{1}。</value>
+    <value>无法读取 Tarkov Tracker 存储设置 {0}。原始值已保留，Tarkov Monitor 不会覆盖它。修复设置前，{1}。</value>
   </data>
   <data name="TrackerLegacyIoDisabled" xml:space="preserve">
     <value>旧版 TarkovTracker.io 令牌更改和按档案恢复 TarkovTracker.org 令牌的功能已停用</value>
