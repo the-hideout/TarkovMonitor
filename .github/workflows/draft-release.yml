@@ -1,0 +1,59 @@
+name: Draft Release
+
+# Run manually from the Actions tab. Tags the head of master with the
+# AssemblyVersion in TarkovMonitor.csproj and drafts a release from that tag.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft-release
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+
+    steps:
+      - name: Require master branch
+        if: github.ref != 'refs/heads/master'
+        run: |
+          echo "::error::Releases can only be drafted from the master branch."
+          exit 1
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v7.0.1
+
+      - name: Read version and check that its tag is unused
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content -Raw TarkovMonitor/TarkovMonitor.csproj
+          $version = "$($project.SelectSingleNode('/Project/PropertyGroup/AssemblyVersion').InnerText)".Trim()
+
+          if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+            throw "AssemblyVersion '$version' is not in the expected 1.2.3.4 format."
+          }
+
+          $existing = git ls-remote --tags origin "refs/tags/$version"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not list the tags on the remote."
+          }
+          if ($existing) {
+            throw "Tag $version already exists. Bump AssemblyVersion in TarkovMonitor.csproj first."
+          }
+
+          "tag=$version" >> $Env:GITHUB_OUTPUT
+          Write-Output "Drafting release $version"
+
+  release:
+    needs: version
+    permissions:
+      contents: write
+    uses: ./.github/workflows/tag-release.yml
+    with:
+      tag: ${{ needs.version.outputs.tag }}
+      draft: true
