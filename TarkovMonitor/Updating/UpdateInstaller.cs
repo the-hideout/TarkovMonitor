@@ -141,6 +141,8 @@ namespace TarkovMonitor.Updating
                 UseShellExecute = false,
             };
             startInfo.ArgumentList.Add(ApplyUpdateSwitch);
+            startInfo.ArgumentList.Add("--language");
+            startInfo.ArgumentList.Add(Properties.Settings.Default.language);
             startInfo.ArgumentList.Add("--pid");
             startInfo.ArgumentList.Add(Environment.ProcessId.ToString());
             startInfo.ArgumentList.Add("--source");

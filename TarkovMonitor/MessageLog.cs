@@ -22,7 +22,7 @@ namespace TarkovMonitor
     {
         internal const int MaxMessageLength = 2048;
         internal const int MaxMessages = 200;
-        private const string ShortenedMessageSuffix = "\n[Message shortened by Tarkov Monitor.]";
+        private static string ShortenedMessageSuffix => "\n" + LocalizationService.T("MessageShortenedSuffix");
         private const int MaxRecentDiagnostics = 500;
         private static readonly TimeSpan DeduplicationWindow = TimeSpan.FromSeconds(30);
         private readonly object gate = new();
@@ -109,7 +109,7 @@ namespace TarkovMonitor
         }
 
         public DiagnosticSnapshot AddException(
-            string displayMessage,
+            LocalizedMessage displayMessage,
             string code,
             string operation,
             Exception exception,
@@ -120,14 +120,14 @@ namespace TarkovMonitor
             string? incidentId = null)
         {
             var snapshot = Diagnostics.Capture(
-                new DiagnosticContext(code, operation, service, stage, displayMessage, endpoint, IncidentId: incidentId),
+                new DiagnosticContext(code, operation, service, stage, displayMessage.English, endpoint, IncidentId: incidentId),
                 exception,
                 durationMilliseconds);
-            AddDiagnostic(snapshot);
+            AddDiagnostic(snapshot, DiagnosticRedactor.Sanitize(displayMessage.Display, 512));
             return snapshot;
         }
 
-        public void AddDiagnostic(DiagnosticSnapshot snapshot)
+        private void AddDiagnostic(DiagnosticSnapshot snapshot, string displayMessage)
         {
             MonitorMessage? messageToRaise = null;
             var isRepeat = false;
@@ -154,7 +154,7 @@ namespace TarkovMonitor
                     }
                     previous.Message.DiagnosticKey = snapshot.DiagnosticKey;
                     previous.Message.DiagnosticOccurrenceCount = occurrenceCount;
-                    previous.Message.Message = $"{snapshot.DisplayMessage} (repeated {occurrenceCount} times)";
+                    previous.Message.Message = $"{displayMessage} {LocalizationService.T("RepeatedOccurrencesSuffix", occurrenceCount)}";
                     if (isIncidentDiagnostic)
                     {
                         incidentDiagnostics[snapshot.IncidentId!] = (previous.Message, now);
@@ -168,7 +168,7 @@ namespace TarkovMonitor
                 }
                 else
                 {
-                    var message = new MonitorMessage(snapshot.DisplayMessage, "exception", diagnosticText: snapshot.ClipboardText)
+                    var message = new MonitorMessage(displayMessage, "exception", diagnosticText: snapshot.ClipboardText)
                     {
                         DiagnosticKey = snapshot.DiagnosticKey,
                         DiagnosticOccurrenceCount = snapshot.OccurrenceCount,
