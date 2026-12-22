@@ -221,7 +221,7 @@
         }
         catch (Exception ex)
         {
-            scanMessage = LocalizationService.GetString("ScanProfilesFailed", ex.Message);
+            scanMessage = LocalizationService.GetString("ScanProfilesFailed", LocalizedMessage.ForDisplay(ex));
         }
         finally
         {
@@ -244,7 +244,7 @@
     private string LastPlayedValue(TarkovTracker.OrgProfileSummary profile)
     {
         return profile.LastSeenUtc is { } lastSeen
-            ? lastSeen.ToLocalTime().ToString("g")
+            ? LocalizationService.FormatLastPlayed(lastSeen)
             : LocalizationService.GetString("Unknown");
     }
 

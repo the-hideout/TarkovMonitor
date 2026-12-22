@@ -208,7 +208,7 @@ namespace TarkovMonitor
                     orgTokenStore = TarkovTrackerOrgStore.Empty();
                     orgTokenStoreLoaded = false;
                     storageWarnings.Add(
-                        LocalizationService.T("TrackerOrgTokenProtectionFailed", ex.Message));
+                        LocalizationService.T("TrackerOrgTokenProtectionFailed", LocalizedMessage.ForDisplay(ex)));
                 }
             }
             if (modeTokenStoreLoaded && verificationStoreLoaded)
@@ -225,7 +225,7 @@ namespace TarkovMonitor
             catch (Exception ex)
             {
                 storageWarnings.Add(
-                    LocalizationService.T("TrackerSingletonKeyUndecryptable", ex.Message));
+                    LocalizationService.T("TrackerSingletonKeyUndecryptable", LocalizedMessage.ForDisplay(ex)));
                 singletonToken = "";
                 singletonTokenNeedsProtectionMigration = false;
             }
@@ -268,7 +268,7 @@ namespace TarkovMonitor
                     Properties.Settings.Default.tarkovTrackerTokens = previousLegacySetting;
                     Properties.Settings.Default.tarkovTrackerToken = previousSingletonSetting;
                     storageWarnings.Add(
-                        LocalizationService.T("TrackerLegacyKeysProtectionFailed", ex.Message));
+                        LocalizationService.T("TrackerLegacyKeysProtectionFailed", LocalizedMessage.ForDisplay(ex)));
                 }
             }
         }
@@ -418,7 +418,7 @@ namespace TarkovMonitor
             var submitted = submittedToken.Trim();
             if (!IsSupportedOrgToken(submitted))
             {
-                throw new Exception(LocalizationService.T("TrackerTokenFormatInvalid"));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenFormatInvalid");
             }
 
             var returnedToken = response.token?.Trim();
@@ -428,7 +428,7 @@ namespace TarkovMonitor
                     || !string.Equals(GetOrgTokenPrefix(submitted), GetOrgTokenPrefix(returnedToken), StringComparison.OrdinalIgnoreCase)
                     || !string.Equals(submitted[4..], returnedToken[4..], StringComparison.Ordinal))
                 {
-                    throw new Exception(LocalizationService.T("TrackerTokenMismatchReturned"));
+                    throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenMismatchReturned");
                 }
             }
 
@@ -442,12 +442,12 @@ namespace TarkovMonitor
                 "pve" => "PVE",
                 "pvp" or "regular" => "PVP",
                 "seasonal" or "pvpseason" or "pvp-season" or "sn1" or "szn" => "SZN",
-                _ => throw new Exception(LocalizationService.T("TrackerUnsupportedGameMode")),
+                _ => throw LocalizedMessage.Error(message => new Exception(message), "TrackerUnsupportedGameMode"),
             };
             var submittedPrefix = GetOrgTokenPrefix(submitted);
             if (!string.Equals(submittedPrefix, verifiedPrefix, StringComparison.OrdinalIgnoreCase))
             {
-                throw new Exception(LocalizationService.T("TrackerPrefixMismatch", submittedPrefix, verifiedPrefix));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerPrefixMismatch", submittedPrefix, verifiedPrefix);
             }
         }
 
@@ -713,7 +713,7 @@ namespace TarkovMonitor
         {
             if (IsLegacyServiceLocked() || serviceGeneration != expectedGeneration)
             {
-                throw new InvalidOperationException(LocalizationService.T("TrackerServiceChanged"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerServiceChanged");
             }
         }
 
@@ -739,8 +739,8 @@ namespace TarkovMonitor
                 if (orgTokenStore.HasPendingKey(suppliedPrefix)
                     || GetLegacyOrgCandidateLocked(suppliedPrefix) != null)
                 {
-                    throw new InvalidOperationException(
-                        LocalizationService.T("AssignOrRemoveBeforeImport", GetPrefixDisplayName(suppliedPrefix)));
+                    throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                        "AssignOrRemoveBeforeImport", GetPrefixDisplayName(suppliedPrefix));
                 }
             }
 
@@ -748,8 +748,8 @@ namespace TarkovMonitor
             {
                 if (orgTokenStore.ContainsToken(trimmedToken))
                 {
-                    throw new DuplicateImportedTokenException(
-                        LocalizationService.T("TrackerTokenAlreadySaved", GetPrefixDisplayName(suppliedPrefix)));
+                    throw LocalizedMessage.Error(message => new DuplicateImportedTokenException(message),
+                        "TrackerTokenAlreadySaved", GetPrefixDisplayName(suppliedPrefix));
                 }
             }
             BeginImportValidationCall();
@@ -758,7 +758,7 @@ namespace TarkovMonitor
                 var response = await InspectToken(trimmedToken, "tarkovtracker.org");
                 if (!response.permissions.Contains("WP"))
                 {
-                    throw new MissingWritePermissionTokenException(LocalizationService.T("TrackerTokenNoWritePermission"));
+                    throw LocalizedMessage.Error(message => new MissingWritePermissionTokenException(message), "TrackerTokenNoWritePermission");
                 }
                 var prefix = GetVerifiedPrefix(trimmedToken, response);
                 TarkovTrackerOrgKey savedKey;
@@ -768,8 +768,8 @@ namespace TarkovMonitor
                     if (orgTokenStore.HasPendingKey(prefix)
                         || GetLegacyOrgCandidateLocked(prefix) != null)
                     {
-                        throw new InvalidOperationException(
-                            LocalizationService.T("TrackerAnotherPendingAdded", GetPrefixDisplayName(prefix)));
+                        throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                            "TrackerAnotherPendingAdded", GetPrefixDisplayName(prefix));
                     }
                     var activeProfile = GetActiveOrgBindingProfileLocked();
                     if (activeProfile != null && orgTokenStore.GetForProfile(activeProfile) != null)
@@ -831,7 +831,7 @@ namespace TarkovMonitor
                     var candidate = GetLegacyOrgCandidateByIdLocked(id);
                     if (candidate == null)
                     {
-                        throw new KeyNotFoundException(LocalizationService.T("TrackerPendingTokenNotFound"));
+                        throw LocalizedMessage.Error(message => new KeyNotFoundException(message), "TrackerPendingTokenNotFound");
                     }
                     prefix = candidate.Prefix;
                     token = candidate.Token;
@@ -846,12 +846,12 @@ namespace TarkovMonitor
                         var response = await InspectToken(token, "tarkovtracker.org");
                         if (!response.permissions.Contains("WP"))
                         {
-                            throw new Exception(LocalizationService.T("TrackerTokenNoWritePermission"));
+                            throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenNoWritePermission");
                         }
                         var verifiedPrefix = GetVerifiedPrefix(token, response);
                         if (!string.Equals(prefix, verifiedPrefix, StringComparison.OrdinalIgnoreCase))
                         {
-                            throw new Exception(LocalizationService.T("TrackerSavedModeMismatch"));
+                            throw LocalizedMessage.Error(message => new Exception(message), "TrackerSavedModeMismatch");
                         }
                         CompleteImportValidationCall(true);
                     }
@@ -873,7 +873,7 @@ namespace TarkovMonitor
                         || !string.Equals(candidate.Prefix, prefix, StringComparison.OrdinalIgnoreCase)
                         || !string.Equals(candidate.Token, token, StringComparison.Ordinal))
                     {
-                        throw new InvalidOperationException(LocalizationService.T("TrackerPendingTokenChanged"));
+                        throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerPendingTokenChanged");
                     }
 
                     var savedKey = PersistLegacyRecoveryBindingLocked(candidate, bindingProfile);
@@ -958,11 +958,11 @@ namespace TarkovMonitor
             {
                 EnsureOrgServiceGenerationLocked(expectedServiceGeneration);
                 var key = orgTokenStore.GetKey(id)
-                    ?? throw new KeyNotFoundException(LocalizationService.T("TrackerTokenNotFound"));
+                    ?? throw LocalizedMessage.Error(message => new KeyNotFoundException(message), "TrackerTokenNotFound");
                 if (GetLegacyOrgCandidateLocked(key.Prefix) != null)
                 {
-                    throw new InvalidOperationException(
-                        LocalizationService.T("AssignOrRemoveBeforeUnbind", GetPrefixDisplayName(key.Prefix)));
+                    throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                        "AssignOrRemoveBeforeUnbind", GetPrefixDisplayName(key.Prefix));
                 }
                 var unboundKey = PersistOrgStoreChangeLocked(store => store.Unbind(id));
                 return ToSummary(unboundKey);
@@ -1258,7 +1258,7 @@ namespace TarkovMonitor
                         if (!modeTokens.TryGetValue(source.Key, out var modeToken)
                             || !string.Equals(modeToken?.Trim(), candidate.Token, StringComparison.Ordinal))
                         {
-                            throw new InvalidOperationException(LocalizationService.T("TrackerRecoverySourceChanged"));
+                            throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerRecoverySourceChanged");
                         }
                         modeTokens.Remove(source.Key);
                         if (verificationStoreLoaded)
@@ -1270,7 +1270,7 @@ namespace TarkovMonitor
                         if (!tokens.TryGetValue(source.Key, out var profileToken)
                             || !string.Equals(profileToken?.Trim(), candidate.Token, StringComparison.Ordinal))
                         {
-                            throw new InvalidOperationException(LocalizationService.T("TrackerRecoverySourceChanged"));
+                            throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerRecoverySourceChanged");
                         }
                         tokens.Remove(source.Key);
                         break;
@@ -1280,7 +1280,7 @@ namespace TarkovMonitor
                             candidate.Token,
                             StringComparison.Ordinal))
                         {
-                            throw new InvalidOperationException(LocalizationService.T("TrackerRecoverySourceChanged"));
+                            throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerRecoverySourceChanged");
                         }
                         singletonToken = "";
                         Properties.Settings.Default.tarkovTrackerToken = "";
@@ -1293,7 +1293,7 @@ namespace TarkovMonitor
         {
             if (!orgTokenStoreLoaded)
             {
-                throw new InvalidOperationException(LocalizationService.T("TrackerOrgStorageNeedsRepair"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerOrgStorageNeedsRepair");
             }
         }
 
@@ -1304,7 +1304,7 @@ namespace TarkovMonitor
                 || !string.Equals(profile.AccountId, currentAccountId, StringComparison.Ordinal)
                 || profile.SessionMode != currentSessionMode)
             {
-                throw new InvalidOperationException(LocalizationService.T("TrackerProfileChangedSelectAgain"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerProfileChangedSelectAgain");
             }
             return profile.Snapshot();
         }
@@ -1427,15 +1427,15 @@ namespace TarkovMonitor
         {
             if (string.IsNullOrEmpty(apiToken))
             {
-                throw new Exception(LocalizationService.T("TrackerPasteTokenFirst"));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerPasteTokenFirst");
             }
             if (!string.Equals(apiToken, apiToken.Trim(), StringComparison.Ordinal))
             {
-                throw new Exception(LocalizationService.T("TrackerTokenHasSpaces"));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenHasSpaces");
             }
             if (apiToken.Any(character => character > 127))
             {
-                throw new Exception(LocalizationService.T("TrackerTokenNonAscii"));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenNonAscii");
             }
 
             var separatorIndex = apiToken.IndexOf('_');
@@ -1451,7 +1451,7 @@ namespace TarkovMonitor
                 || identifier.Length != 18
                 || !identifierIsHexadecimal)
             {
-                throw new Exception(LocalizationService.T("TrackerTokenFormatExpected"));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenFormatExpected");
             }
         }
 
@@ -1463,11 +1463,11 @@ namespace TarkovMonitor
                 if (now < nextImportValidationAllowedAt)
                 {
                     var secondsRemaining = Math.Max(1, (int)Math.Ceiling((nextImportValidationAllowedAt - now).TotalSeconds));
-                    throw new Exception(LocalizationService.T("TrackerVerifyCooldown", secondsRemaining));
+                    throw LocalizedMessage.Error(message => new Exception(message), "TrackerVerifyCooldown", secondsRemaining);
                 }
                 if (importValidationInProgress)
                 {
-                    throw new Exception(LocalizationService.T("TrackerVerifyInProgress"));
+                    throw LocalizedMessage.Error(message => new Exception(message), "TrackerVerifyInProgress");
                 }
                 importValidationInProgress = true;
             }
@@ -1535,15 +1535,15 @@ namespace TarkovMonitor
             }
             if (profileId == "")
             {
-                throw new Exception(LocalizationService.T("TrackerNoEftProfile"));
+                throw LocalizedMessage.Error(message => new Exception(message), "TrackerNoEftProfile");
             }
             if (!legacyTokenStoreLoaded)
             {
-                throw new InvalidOperationException(LocalizationService.T("TrackerLegacyStorageUnreadable"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerLegacyStorageUnreadable");
             }
             if (IsImportableToken(token))
             {
-                throw new InvalidOperationException(LocalizationService.T("TrackerOrgTokenOnLegacyService"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "TrackerOrgTokenOnLegacyService");
             }
 
             lock (stateLock)
@@ -2143,8 +2143,8 @@ namespace TarkovMonitor
         {
             if (IsLegacyService)
             {
-                throw new InvalidOperationException(
-                    LocalizationService.T("TrackerIoRetired"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "TrackerIoRetired");
             }
             var trimmedToken = apiToken.Trim();
             if (!activate)
@@ -2164,7 +2164,7 @@ namespace TarkovMonitor
             {
                 if (string.IsNullOrWhiteSpace(currentProfile))
                 {
-                    throw new Exception(LocalizationService.T("TrackerNoEftProfile"));
+                    throw LocalizedMessage.Error(message => new Exception(message), "TrackerNoEftProfile");
                 }
 
                 activeToken = trimmedToken;
@@ -2233,7 +2233,7 @@ namespace TarkovMonitor
                 if (string.IsNullOrWhiteSpace(expectedPrefix)
                     || !string.Equals(expectedPrefix, GetOrgTokenPrefix(request.Token), StringComparison.OrdinalIgnoreCase))
                 {
-                    throw new Exception(LocalizationService.T("TrackerTokenModeMismatchActive"));
+                    throw LocalizedMessage.Error(message => new Exception(message), "TrackerTokenModeMismatchActive");
                 }
                 if (!response.permissions.Contains("WP"))
                 {

@@ -271,7 +271,7 @@
             }
             catch (Exception ex)
             {
-                messageLog.AddException(LocalizationService.GetString("CustomSoundRemoveFailed"), "TM-FILES-003", "RemoveCustomSound", ex, "Filesystem", "Sounds", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                messageLog.AddException(new("CustomSoundRemoveFailed"), "TM-FILES-003", "RemoveCustomSound", ex, "Filesystem", "Sounds", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
     }

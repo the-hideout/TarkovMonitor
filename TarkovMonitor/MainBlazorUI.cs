@@ -304,7 +304,7 @@ namespace TarkovMonitor
         public void CloseWindow() => Close();
 
         private void RecordException(
-            string displayMessage,
+            LocalizedMessage displayMessage,
             string code,
             string operation,
             Exception exception,
@@ -560,7 +560,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("ScreenshotKeybindCheckFailed"), "TM-WATCHER-002", "ReadControlSettings", ex, "GameWatcher", "ControlSettings", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("ScreenshotKeybindCheckFailed"), "TM-WATCHER-002", "ReadControlSettings", ex, "GameWatcher", "ControlSettings", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -687,7 +687,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("RaidScreenshotsDeleteFailed"), "TM-FILES-001", "DeleteRaidScreenshots", ex, "Filesystem", "ScreenshotCleanup", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("RaidScreenshotsDeleteFailed"), "TM-FILES-001", "DeleteRaidScreenshots", ex, "Filesystem", "ScreenshotCleanup", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
 
             if (monMessage is null || screenshotButton is null)
@@ -797,7 +797,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("MinimizeAtStartupFailed"), "TM-UI-001", "MinimizeAtStartup", ex, "UI", "Startup", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("MinimizeAtStartupFailed"), "TM-UI-001", "MinimizeAtStartup", ex, "UI", "Startup", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -828,7 +828,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("GameLogMonitoringStartFailed"), "TM-WATCHER-001", "StartGameWatcher", ex, "GameWatcher", "Startup");
+                RecordException(new("GameLogMonitoringStartFailed"), "TM-WATCHER-001", "StartGameWatcher", ex, "GameWatcher", "Startup");
             }
 
             try
@@ -840,7 +840,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("UpdateCheckStartFailed"), "TM-UPDATE-002", "CheckForNewVersion", ex, "UpdateCheck", "Startup");
+                RecordException(new("UpdateCheckStartFailed"), "TM-UPDATE-002", "CheckForNewVersion", ex, "UpdateCheck", "Startup");
             }
 
             // No need to do this at startup; it happens when a map is loaded
@@ -897,20 +897,20 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("TarkovDevUnavailableNoResend"), "TM-SOCKET-002", "SendPlayerPosition", ex, "WebSocket", "PlayerPosition", endpoint: SocketClient.GetEndpointForDiagnostics(), durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc), incidentId: SocketClient.GetIncidentId(ex));
+                RecordException(new("TarkovDevUnavailableNoResend"), "TM-SOCKET-002", "SendPlayerPosition", ex, "WebSocket", "PlayerPosition", endpoint: SocketClient.GetEndpointForDiagnostics(), durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc), incidentId: SocketClient.GetIncidentId(ex));
             }
         }
 
         private void UpdateCheck_Error(object? sender, ExceptionEventArgs e)
         {
-            RecordException(localizationService.GetString("UpdateCheckFailedCopyDiagnostics"), "TM-UPDATE-001", e.Context, e.Exception, "UpdateCheck", "Background");
+            RecordException(new("UpdateCheckFailedCopyDiagnostics"), "TM-UPDATE-001", e.Context, e.Exception, "UpdateCheck", "Background");
         }
 
         private void TarkovDev_ExceptionThrown(object? sender, ExceptionEventArgs e)
         {
-            var displayMessage = e.Context == "player profile lookup"
-                ? localizationService.GetString("PlayerProfileLookupFailed")
-                : localizationService.GetString("TarkovDevRefreshFailed");
+            LocalizedMessage displayMessage = e.Context == "player profile lookup"
+                ? new("PlayerProfileLookupFailed")
+                : new("TarkovDevRefreshFailed");
             RecordException(
                 displayMessage,
                 e.Context == "player profile lookup" ? "TM-API-TARKOVDEV-002" : "TM-API-TARKOVDEV-001",
@@ -986,7 +986,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("RaidStartProcessingFailed"), "TM-WATCHER-003", "RaidStartProcessing", ex, "GameWatcher", "RaidStart", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("RaidStartProcessingFailed"), "TM-WATCHER-003", "RaidStartProcessing", ex, "GameWatcher", "RaidStart", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1021,7 +1021,7 @@ namespace TarkovMonitor
             catch (Exception exception)
             {
                 RecordException(
-                    localizationService.GetString("TarkovDevUnavailableNoResend"),
+                    new("TarkovDevUnavailableNoResend"),
                     "TM-SOCKET-002",
                     "NavigateToMap",
                     exception,
@@ -1116,7 +1116,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("GameLogMonitoringStartFailed"), "TM-WATCHER-001", "StartGameWatcher", ex, "GameWatcher", "Startup");
+                RecordException(new("GameLogMonitoringStartFailed"), "TM-WATCHER-001", "StartGameWatcher", ex, "GameWatcher", "Startup");
             }
         }
 
@@ -1202,7 +1202,7 @@ namespace TarkovMonitor
                     }
                 }
 
-                RecordException(localizationService.GetString("TarkovDevDataUpdateFailedForSession", TarkovTracker.GetSessionDisplayName(profileSnapshot.SessionMode)), "TM-API-TARKOVDEV-001", "UpdateApiData", ex, "TarkovDev", "DataUpdate", "https://json.tarkov.dev");
+                RecordException(new("TarkovDevDataUpdateFailedForSession", TarkovTracker.GetSessionDisplayName(profileSnapshot.SessionMode)), "TM-API-TARKOVDEV-001", "UpdateApiData", ex, "TarkovDev", "DataUpdate", "https://json.tarkov.dev");
             }
             finally
             {
@@ -1334,7 +1334,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException("Tarkov Tracker profile retrieval failed; copy diagnostics for details.", "TM-API-TRACKER-001", "GetProfile", ex, "TarkovTracker", "Profile", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("TrackerProfileRetrievalFailed"), "TM-API-TRACKER-001", "GetProfile", ex, "TarkovTracker", "Profile", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
                 return;
             }
 
@@ -1382,7 +1382,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException("Tarkov Tracker token validation failed; copy diagnostics for details.", "TM-API-TRACKER-006", "TestToken", ex, "TarkovTracker", "TokenValidation", $"https://{Properties.Settings.Default.tarkovTrackerDomain}");
+                RecordException(new("TrackerTokenValidationFailed"), "TM-API-TRACKER-006", "TestToken", ex, "TarkovTracker", "TokenValidation", $"https://{Properties.Settings.Default.tarkovTrackerDomain}");
                 return;
             }*/
         }
@@ -1432,7 +1432,7 @@ namespace TarkovMonitor
                 logRepository.AddLog(e.Data, e.Type.ToString());
             } catch (Exception ex)
             {
-                RecordException(localizationService.GetString("LogEventStoreFailed"), "TM-DATA-001", "AddLog", ex, "LogRepository", "Persistence", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("LogEventStoreFailed"), "TM-DATA-001", "AddLog", ex, "LogRepository", "Persistence", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1471,7 +1471,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("TrackerTaskProgressUpdateFailed"), "TM-API-TRACKER-002", "SetTaskComplete", ex, "TarkovTracker", "TaskUpdate", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("TrackerTaskProgressUpdateFailed"), "TM-API-TRACKER-002", "SetTaskComplete", ex, "TarkovTracker", "TaskUpdate", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1501,7 +1501,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("TrackerTaskProgressUpdateFailed"), "TM-API-TRACKER-003", "SetTaskFailed", ex, "TarkovTracker", "TaskUpdate", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("TrackerTaskProgressUpdateFailed"), "TM-API-TRACKER-003", "SetTaskFailed", ex, "TarkovTracker", "TaskUpdate", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1529,7 +1529,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("TrackerTaskProgressUpdateFailed"), "TM-API-TRACKER-004", "SetTaskStarted", ex, "TarkovTracker", "TaskUpdate", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("TrackerTaskProgressUpdateFailed"), "TM-API-TRACKER-004", "SetTaskStarted", ex, "TarkovTracker", "TaskUpdate", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1595,7 +1595,7 @@ namespace TarkovMonitor
 
         private void Eft_ExceptionThrown(object? sender, ExceptionEventArgs e)
         {
-            RecordException(localizationService.GetString("EftMonitoringFailed"), "TM-WATCHER-004", e.Context, e.Exception, "GameWatcher", "Runtime");
+            RecordException(new("EftMonitoringFailed"), "TM-WATCHER-004", e.Context, e.Exception, "GameWatcher", "Runtime");
         }
 
         private async void Eft_RaidStarting(object? sender, RaidInfoEventArgs e)
@@ -1623,7 +1623,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("MediaPauseFailed"), "TM-MEDIA-001", "PauseMedia", ex, "Media", "RaidStart", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("MediaPauseFailed"), "TM-MEDIA-001", "PauseMedia", ex, "Media", "RaidStart", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1649,7 +1649,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("MediaResumeFailed"), "TM-MEDIA-002", "ResumeMedia", ex, "Media", "RaidEnd", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("MediaResumeFailed"), "TM-MEDIA-002", "ResumeMedia", ex, "Media", "RaidEnd", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1749,7 +1749,7 @@ namespace TarkovMonitor
                     }
                     catch (Exception ex)
                     {
-                        RecordException(localizationService.GetString("GoonsReportFailed"), "TM-API-GOONS-001", "SubmitGoonsReport", ex, "TarkovDev", "Report", "https://manager.tarkov.dev/api", DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                        RecordException(new("GoonsReportFailed"), "TM-API-GOONS-001", "SubmitGoonsReport", ex, "TarkovDev", "Report", "https://manager.tarkov.dev/api", DiagnosticsService.ElapsedMilliseconds(startedUtc));
                     }
                     monMessage.Buttons.Remove(goonsButton);
                 };
@@ -1779,7 +1779,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("RaidExitProcessingFailed"), "TM-WATCHER-005", "RaidExited", ex, "GameWatcher", "RaidExit", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("RaidExitProcessingFailed"), "TM-WATCHER-005", "RaidExited", ex, "GameWatcher", "RaidExit", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1831,7 +1831,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("MinimizeToTrayFailed"), "TM-UI-002", "MinimizeToTray", ex, "UI", "WindowState", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("MinimizeToTrayFailed"), "TM-UI-002", "MinimizeToTray", ex, "UI", "WindowState", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 
@@ -1846,7 +1846,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex)
             {
-                RecordException(localizationService.GetString("RestoreFromTrayFailed"), "TM-UI-003", "RestoreFromTray", ex, "UI", "WindowState", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                RecordException(new("RestoreFromTrayFailed"), "TM-UI-003", "RestoreFromTray", ex, "UI", "WindowState", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
             }
         }
 

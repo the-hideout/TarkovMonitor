@@ -194,23 +194,23 @@ namespace TarkovMonitor
             {
                 if (string.IsNullOrWhiteSpace(rawValue))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreValueEmpty"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreValueEmpty");
                 }
 
                 var document = JsonSerializer.Deserialize<TarkovTrackerOrgStoreDocument>(rawValue)
-                    ?? throw new JsonException(LocalizationService.T("OrgStoreValueNull"));
+                    ?? throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreValueNull");
                 if (document.Version is not (1 or 2 or 3 or 4 or 5 or TarkovTrackerOrgStoreDocument.CurrentVersion))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreUnsupportedVersion", document.Version));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreUnsupportedVersion", document.Version);
                 }
                 if (document.Keys == null)
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreKeyListNull"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreKeyListNull");
                 }
 
                 if (document.Keys.Any(key => key == null))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreKeyListNullRecord"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreKeyListNullRecord");
                 }
 
                 var needsTokenProtectionMigration = document.Keys.Any(key =>
@@ -225,15 +225,15 @@ namespace TarkovMonitor
                 }
                 if (normalizedKeys.Any(key => string.IsNullOrWhiteSpace(key.Id)))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreKeyNoId"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreKeyNoId");
                 }
                 if (normalizedKeys.GroupBy(key => key.Id, StringComparer.Ordinal).Any(group => group.Count() > 1))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreKeyDuplicateIds"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreKeyDuplicateIds");
                 }
                 if (normalizedKeys.Any(key => !IsValidProfileNickname(key)))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreNicknameInvalid"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreNicknameInvalid");
                 }
 
                 List<TarkovTrackerOrgAccount> normalizedAccounts;
@@ -250,7 +250,7 @@ namespace TarkovMonitor
                                 .ToList();
                             if (nicknames.Count != 1)
                             {
-                                throw new JsonException(LocalizationService.T("OrgStoreAccountNicknameConflict", group.Key));
+                                throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreAccountNicknameConflict", group.Key);
                             }
                             return new TarkovTrackerOrgAccount
                             {
@@ -264,22 +264,22 @@ namespace TarkovMonitor
                 {
                     if (document.Accounts == null)
                     {
-                        throw new JsonException(LocalizationService.T("OrgStoreAccountListNull"));
+                        throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreAccountListNull");
                     }
                     if (document.Accounts.Any(account => account == null))
                     {
-                        throw new JsonException(LocalizationService.T("OrgStoreAccountListNullRecord"));
+                        throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreAccountListNullRecord");
                     }
                     normalizedAccounts = document.Accounts.Select(Normalize).ToList();
                 }
 
                 if (normalizedAccounts.GroupBy(account => account.AccountId, StringComparer.Ordinal).Any(group => group.Count() > 1))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreAccountDuplicateIds"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreAccountDuplicateIds");
                 }
                 if (normalizedAccounts.Any(account => !IsValidAccountNickname(account.AccountId, account.Nickname)))
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreAccountNicknameInvalid"));
+                    throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreAccountNicknameInvalid");
                 }
 
                 List<TarkovTrackerOrgProfile> normalizedProfiles;
@@ -301,11 +301,11 @@ namespace TarkovMonitor
                 {
                     if (document.Profiles == null)
                     {
-                        throw new JsonException(LocalizationService.T("OrgStoreProfileListNull"));
+                        throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreProfileListNull");
                     }
                     if (document.Profiles.Any(profile => profile == null))
                     {
-                        throw new JsonException(LocalizationService.T("OrgStoreProfileListNullRecord"));
+                        throw LocalizedMessage.Error(message => new JsonException(message), "OrgStoreProfileListNullRecord");
                     }
                     normalizedProfiles = document.Profiles
                         .Select(Normalize)
@@ -331,7 +331,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex) when (ex is JsonException or NotSupportedException or ArgumentException or CryptographicException)
             {
-                error = ex.Message;
+                error = LocalizedMessage.ForDisplay(ex);
                 return false;
             }
         }
@@ -454,17 +454,17 @@ namespace TarkovMonitor
                     TarkovTracker.GetTokenPrefix(normalizedToken),
                     StringComparison.OrdinalIgnoreCase))
             {
-                throw new ArgumentException(LocalizationService.T("OrgStoreVerifiedPrefixMismatch"), nameof(token));
+                throw LocalizedMessage.Error(message => new ArgumentException(message, nameof(token)), "OrgStoreVerifiedPrefixMismatch");
             }
             if (keys.Any(key => TokenIdentityMatches(key.Token, normalizedToken)))
             {
-                throw new TarkovTracker.DuplicateImportedTokenException(
-                    LocalizationService.T("TrackerTokenAlreadySaved", TarkovTracker.GetPrefixDisplayName(normalizedPrefix)));
+                throw LocalizedMessage.Error(message => new TarkovTracker.DuplicateImportedTokenException(message),
+                    "TrackerTokenAlreadySaved", TarkovTracker.GetPrefixDisplayName(normalizedPrefix));
             }
             if (bindingProfile == null && HasPendingKey(normalizedPrefix))
             {
-                throw new InvalidOperationException(
-                    LocalizationService.T("AssignOrRemoveBeforeImport", TarkovTracker.GetPrefixDisplayName(normalizedPrefix)));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "AssignOrRemoveBeforeImport", TarkovTracker.GetPrefixDisplayName(normalizedPrefix));
             }
 
             var key = new TarkovTrackerOrgKey
@@ -491,8 +491,8 @@ namespace TarkovMonitor
             if (!key.IsBound)
             {
                 keys.RemoveAll(candidate => string.Equals(candidate.Id, key.Id, StringComparison.Ordinal));
-                throw new InvalidOperationException(
-                    LocalizationService.T("OrgStoreTokenProfileMismatch", TarkovTracker.GetPrefixDisplayName(prefix), bindingProfile.DisplayName));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "OrgStoreTokenProfileMismatch", TarkovTracker.GetPrefixDisplayName(prefix), bindingProfile.DisplayName);
             }
             return key;
         }
@@ -502,20 +502,20 @@ namespace TarkovMonitor
             var key = GetMutableKey(id);
             if (key.IsBound)
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreTokenAlreadyAssigned"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreTokenAlreadyAssigned");
             }
             if (!IsVerified(key))
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreTokenMustBeVerified"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreTokenMustBeVerified");
             }
             if (!string.IsNullOrEmpty(GetStoreIssue(key)))
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreRecordMustBeRepaired"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreRecordMustBeRepaired");
             }
             if (!CanBindToProfile(key, profile))
             {
-                throw new InvalidOperationException(
-                    LocalizationService.T("OrgStoreTokenCannotAssignProfile", TarkovTracker.GetPrefixDisplayName(key.Prefix), profile.DisplayName));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "OrgStoreTokenCannotAssignProfile", TarkovTracker.GetPrefixDisplayName(key.Prefix), profile.DisplayName);
             }
 
             ApplyBinding(key, profile);
@@ -583,7 +583,7 @@ namespace TarkovMonitor
                 }
                 catch (Exception ex) when (ex is CryptographicException or FormatException)
                 {
-                    throw new JsonException(LocalizationService.T("OrgStoreTokenDecryptFailed"), ex);
+                    throw LocalizedMessage.Error(message => new JsonException(message, ex), "OrgStoreTokenDecryptFailed");
                 }
             }
             else
@@ -640,18 +640,18 @@ namespace TarkovMonitor
             var key = GetMutableKey(id);
             if (!key.IsBound)
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreTokenNotAssigned"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreTokenNotAssigned");
             }
 
             var target = GetKnownProfile(accountId, profileId, sessionMode);
             if (!CanBindToProfile(key, target))
             {
-                throw new InvalidOperationException(
-                    LocalizationService.T("OrgStoreTokenCannotAssignProfile", TarkovTracker.GetPrefixDisplayName(key.Prefix), target.DisplayName));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "OrgStoreTokenCannotAssignProfile", TarkovTracker.GetPrefixDisplayName(key.Prefix), target.DisplayName);
             }
             if (BindingMatches(key, target))
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreTokenAlreadyAssignedToProfile"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreTokenAlreadyAssignedToProfile");
             }
 
             var previous = new Profile
@@ -670,7 +670,7 @@ namespace TarkovMonitor
             {
                 if (!CanBindToProfile(occupant, previous))
                 {
-                    throw new InvalidOperationException(LocalizationService.T("OrgStoreProfileHasIncompatibleToken"));
+                    throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreProfileHasIncompatibleToken");
                 }
                 ApplyBinding(occupant, previous);
             }
@@ -688,14 +688,14 @@ namespace TarkovMonitor
             var key = GetMutableKey(id);
             if (!key.IsBound)
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreTokenAlreadyUnassigned"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreTokenAlreadyUnassigned");
             }
             if (keys.Any(candidate => !candidate.IsBound
                 && !string.Equals(candidate.Id, key.Id, StringComparison.Ordinal)
                 && string.Equals(candidate.Prefix, key.Prefix, StringComparison.OrdinalIgnoreCase)))
             {
-                throw new InvalidOperationException(
-                    LocalizationService.T("AssignOrRemoveBeforeUnbind", TarkovTracker.GetPrefixDisplayName(key.Prefix)));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "AssignOrRemoveBeforeUnbind", TarkovTracker.GetPrefixDisplayName(key.Prefix));
             }
 
             var previousAccountId = key.AccountId;
@@ -713,13 +713,13 @@ namespace TarkovMonitor
             var key = GetMutableKey(id);
             if (!key.IsBound || !string.IsNullOrEmpty(GetStoreIssue(key)))
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreAssignBeforeNickname"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreAssignBeforeNickname");
             }
 
             var normalizedNickname = NormalizeNickname(nickname);
             if (!IsValidNickname(normalizedNickname))
             {
-                throw new ArgumentException(LocalizationService.T("NicknameRangeError"), nameof(nickname));
+                throw LocalizedMessage.Error(message => new ArgumentException(message, nameof(nickname)), "NicknameRangeError");
             }
 
             key.ProfileNickname = normalizedNickname;
@@ -732,14 +732,14 @@ namespace TarkovMonitor
                 && string.IsNullOrEmpty(GetStoreIssue(key))
                 && string.Equals(key.AccountId, accountId, StringComparison.Ordinal)))
             {
-                throw new InvalidOperationException(LocalizationService.T("OrgStoreAssignAccountBeforeNickname"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreAssignAccountBeforeNickname");
             }
 
             var normalizedAccountId = accountId.Trim();
             var normalizedNickname = NormalizeNickname(nickname);
             if (!IsValidAccountNickname(normalizedAccountId, normalizedNickname))
             {
-                throw new ArgumentException(LocalizationService.T("NicknameRangeError"), nameof(nickname));
+                throw LocalizedMessage.Error(message => new ArgumentException(message, nameof(nickname)), "NicknameRangeError");
             }
 
             var account = accounts.FirstOrDefault(candidate => string.Equals(
@@ -931,7 +931,7 @@ namespace TarkovMonitor
                     ProfileIdentity(profile),
                     identity,
                     StringComparison.Ordinal))?.ToProfile()
-                ?? throw new InvalidOperationException(LocalizationService.T("OrgStoreProfileNotInList"));
+                ?? throw LocalizedMessage.Error(message => new InvalidOperationException(message), "OrgStoreProfileNotInList");
         }
 
         private static string ProfileIdentity(TarkovTrackerOrgProfile profile)
@@ -986,15 +986,15 @@ namespace TarkovMonitor
                 && string.Equals(key.ProfileId, proposedKey.ProfileId, StringComparison.Ordinal)
                 && string.Equals(key.SessionMode, proposedKey.SessionMode, StringComparison.OrdinalIgnoreCase)))
             {
-                throw new InvalidOperationException(
-                    LocalizationService.T("OrgStoreBindingOccupied"));
+                throw LocalizedMessage.Error(message => new InvalidOperationException(message),
+                    "OrgStoreBindingOccupied");
             }
         }
 
         private TarkovTrackerOrgKey GetMutableKey(string id)
         {
             return keys.FirstOrDefault(key => string.Equals(key.Id, id, StringComparison.Ordinal))
-                ?? throw new KeyNotFoundException(LocalizationService.T("TrackerTokenNotFound"));
+                ?? throw LocalizedMessage.Error(message => new KeyNotFoundException(message), "TrackerTokenNotFound");
         }
 
         private static bool TokenIdentityMatches(string first, string second)

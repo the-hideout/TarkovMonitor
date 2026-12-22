@@ -172,7 +172,7 @@ namespace TarkovMonitor.Updating
                     LocalizationService.T("UpdateInstallFailedDownloadManually", newVersion.Version),
                     newVersion);
                 messageLog.AddException(
-                    LocalizationService.T("UpdateInstallFailedCopyDiagnostics"),
+                    new("UpdateInstallFailedCopyDiagnostics"),
                     "TM-UPDATE-003",
                     "InstallUpdate",
                     exception,

@@ -52,6 +52,9 @@ namespace TarkovMonitor
 				Properties.Settings.Default.Save();
 			}
 
+			// Token storage warnings are cached before the UI resolves LocalizationService.
+			LocalizationService.ApplyCulture(Properties.Settings.Default.language);
+
 			// WebView2 and the executable working directory are prerequisites for
 			// every startup path, including skip-splash and minimized startup.
 			Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);

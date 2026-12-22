@@ -47,7 +47,7 @@ namespace TarkovMonitor
             }
             catch (Exception ex) when (ex is CryptographicException or FormatException)
             {
-                throw new InvalidDataException(LocalizationService.T("ProtectedValueDecryptFailed"), ex);
+                throw LocalizedMessage.Error(message => new InvalidDataException(message, ex), "ProtectedValueDecryptFailed");
             }
         }
     }

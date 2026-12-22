@@ -106,7 +106,7 @@
         catch (Exception ex)
         {
             importException = ex;
-            errorMessage = ex.Message;
+            errorMessage = LocalizedMessage.ForDisplay(ex);
             messageSeverity = Severity.Error;
             if (ex is TarkovTracker.DuplicateImportedTokenException)
             {

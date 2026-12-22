@@ -19,7 +19,7 @@ namespace TarkovMonitor
             _localizer = _localizerFactory.Create("Strings", "TarkovMonitor");
             _resourceManager = Properties.Strings.ResourceManager;
             
-            SetCulture(Properties.Settings.Default.language);
+            ApplyCulture(Properties.Settings.Default.language);
         }
 
         public string GetString(string key)
@@ -49,32 +49,52 @@ namespace TarkovMonitor
         // Reads the same compiled resources as GetString; missing keys fall back to English.
         public static string T(string key, params object?[] args)
         {
-            var value = Properties.Strings.ResourceManager.GetString(key, CultureInfo.CurrentUICulture) ?? key;
+            return FormatResource(key, CultureInfo.CurrentUICulture, args);
+        }
+
+        internal static string FormatResource(string key, CultureInfo culture, params object?[] args)
+        {
+            var value = Properties.Strings.ResourceManager.GetString(key, culture) ?? key;
             if (args.Length > 0)
             {
-                return string.Format(CultureInfo.CurrentUICulture, value, args);
+                return string.Format(culture, value, args);
             }
             return value;
         }
 
-        public void SetCulture(string cultureName)
+        internal static void ApplyCulture(string cultureName)
         {
+            CultureInfo culture;
             try
             {
-                var culture = new CultureInfo(cultureName);
-                CultureInfo.CurrentCulture = culture;
-                CultureInfo.CurrentUICulture = culture;
-                
-                Properties.Settings.Default.language = cultureName;
-                Properties.Settings.Default.Save();
-
-                LanguageChanged?.Invoke(this, EventArgs.Empty);
+                culture = CultureInfo.GetCultureInfo(cultureName);
             }
             catch (CultureNotFoundException)
             {
-                // Fallback to English if culture not found
-                SetCulture("en");
+                culture = CultureInfo.GetCultureInfo("en");
             }
+            CultureInfo.CurrentCulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+        }
+
+        public void SetCulture(string cultureName)
+        {
+            ApplyCulture(cultureName);
+            Properties.Settings.Default.language = CurrentCulture;
+            Properties.Settings.Default.Save();
+            LanguageChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public string FormatLastPlayed(DateTimeOffset lastSeen)
+        {
+            var culture = CultureInfo.CurrentUICulture;
+            var format = culture.TwoLetterISOLanguageName switch
+            {
+                "en" => "MMM d, yyyy h:mm tt",
+                "zh" => "yyyy年M月d日 HH:mm",
+                _ => "d MMM yyyy HH:mm",
+            };
+            return lastSeen.ToLocalTime().ToString(format, culture);
         }
 
         public string CurrentCulture => CultureInfo.CurrentUICulture.Name;

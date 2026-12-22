@@ -42,7 +42,7 @@ namespace TarkovMonitor.Updating
                 MessageBox.Show(
                     LocalizationService.T("ApplierInstallFailedIntro")
                         + Environment.NewLine + Environment.NewLine
-                        + exception.Message
+                        + LocalizedMessage.ForDisplay(exception)
                         + Environment.NewLine + Environment.NewLine
                         + LocalizationService.T("ApplierManualDownloadHint"),
                     LocalizationService.T("ApplierFailureTitle"),
@@ -60,11 +60,11 @@ namespace TarkovMonitor.Updating
         {
             if (options.SourceDirectory == null || options.TargetDirectory == null)
             {
-                throw new ArgumentException(LocalizationService.T("ApplierMissingDirectories"));
+                throw LocalizedMessage.Error(message => new ArgumentException(message), "ApplierMissingDirectories");
             }
             if (!Directory.Exists(options.SourceDirectory))
             {
-                throw new DirectoryNotFoundException(LocalizationService.T("ApplierMissingPayload", options.SourceDirectory));
+                throw LocalizedMessage.Error(message => new DirectoryNotFoundException(message), "ApplierMissingPayload", options.SourceDirectory);
             }
 
             WaitForApplicationExit(options.ProcessId, log);
@@ -122,7 +122,7 @@ namespace TarkovMonitor.Updating
                 using var process = Process.GetProcessById(pid);
                 if (!process.WaitForExit(TimeSpan.FromSeconds(ExitWaitSeconds)))
                 {
-                    throw new TimeoutException(LocalizationService.T("ApplierExitTimeout"));
+                    throw LocalizedMessage.Error(message => new TimeoutException(message), "ApplierExitTimeout");
                 }
                 log.AppendLine($"Process {pid} exited.");
             }

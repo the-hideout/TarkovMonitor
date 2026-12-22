@@ -900,14 +900,14 @@
                     TarkovTracker.InitAPI();
                     Properties.Settings.Default.Save();
                     messageLog.AddMessage(
-                        LocalizationService.GetString("ServiceChangeCancelled", previousServiceName, switchError.Message),
+                        LocalizationService.GetString("ServiceChangeCancelled", previousServiceName, LocalizedMessage.ForDisplay(switchError)),
                         "warning");
                 }
                 catch (Exception rollbackError)
                 {
                     TarkovTracker.ResetActiveProfile();
                     messageLog.AddMessage(
-                        LocalizationService.GetString("ServiceChangeFailed", switchError.Message, rollbackError.Message),
+                        LocalizationService.GetString("ServiceChangeFailed", LocalizedMessage.ForDisplay(switchError), LocalizedMessage.ForDisplay(rollbackError)),
                         "exception");
                     return;
                 }
@@ -945,7 +945,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddException(LocalizationService.GetString("TrackerProfileLoadFailed"), "TM-API-TRACKER-005", "SetProfile", ex, "TarkovTracker", "Profile", $"https://{TarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("TrackerProfileLoadFailed"), "TM-API-TRACKER-005", "SetProfile", ex, "TarkovTracker", "Profile", $"https://{TarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 
@@ -1115,7 +1115,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddMessage(LocalizationService.GetString("ScanOrgFailed", ex.Message), "exception");
+            messageLog.AddMessage(LocalizationService.GetString("ScanOrgFailed", LocalizedMessage.ForDisplay(ex)), "exception");
         }
         finally
         {
@@ -1198,7 +1198,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddMessage(LocalizationService.GetString(failureKey, ex.Message), "exception");
+            messageLog.AddMessage(LocalizationService.GetString(failureKey, LocalizedMessage.ForDisplay(ex)), "exception");
         }
         StateHasChanged();
     }
@@ -1231,7 +1231,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddMessage(LocalizationService.GetString("SaveAccountNicknameFailed", ex.Message), "exception");
+            messageLog.AddMessage(LocalizationService.GetString("SaveAccountNicknameFailed", LocalizedMessage.ForDisplay(ex)), "exception");
         }
         StateHasChanged();
     }
@@ -1266,7 +1266,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddMessage(LocalizationService.GetString("SaveProfileNicknameFailed", ex.Message), "exception");
+            messageLog.AddMessage(LocalizationService.GetString("SaveProfileNicknameFailed", LocalizedMessage.ForDisplay(ex)), "exception");
         }
         StateHasChanged();
     }
@@ -1300,7 +1300,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddMessage(LocalizationService.GetString("UnbindTokenFailed", ex.Message), "exception");
+            messageLog.AddMessage(LocalizationService.GetString("UnbindTokenFailed", LocalizedMessage.ForDisplay(ex)), "exception");
         }
         StateHasChanged();
     }
@@ -1344,7 +1344,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddMessage(LocalizationService.GetString("RemoveTokenFailed", ex.Message), "exception");
+            messageLog.AddMessage(LocalizationService.GetString("RemoveTokenFailed", LocalizedMessage.ForDisplay(ex)), "exception");
         }
         StateHasChanged();
     }
@@ -1384,7 +1384,7 @@
             && string.Equals(profile.ProfileId, key.ProfileId, StringComparison.Ordinal)
             && profile.SessionMode == key.SessionMode);
         var lastPlayed = savedProfile?.LastSeenUtc is { } lastSeen
-            ? lastSeen.ToLocalTime().ToString("g")
+            ? LocalizationService.FormatLastPlayed(lastSeen)
             : LocalizationService.GetString("Unknown");
         var parameters = new DialogParameters
         {
@@ -1641,7 +1641,7 @@
         catch (Exception ex)
         {
             resolvedCustomLogsFolder = "";
-            messageLog.AddException(LocalizationService.GetString("LogsFolderLocateFailed"), "TM-FILES-002", "GetDefaultLogsFolder", ex, "Filesystem", "Settings", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("LogsFolderLocateFailed"), "TM-FILES-002", "GetDefaultLogsFolder", ex, "Filesystem", "Settings", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 
@@ -1666,7 +1666,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddException(LocalizationService.GetString("LogsFolderPickerFailed"), "TM-UI-004", "OpenLogsFolderPicker", ex, "UI", "Settings", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("LogsFolderPickerFailed"), "TM-UI-004", "OpenLogsFolderPicker", ex, "UI", "Settings", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 

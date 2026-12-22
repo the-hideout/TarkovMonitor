@@ -298,7 +298,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddException("A notification action could not be completed.", "TM-UI-ACTION-001", "MessageButton", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("NotificationActionFailed"), "TM-UI-ACTION-001", "MessageButton", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 
@@ -316,7 +316,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddException("A notification selection could not be completed.", "TM-UI-ACTION-002", "MessageSelect", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("NotificationSelectionFailed"), "TM-UI-ACTION-002", "MessageSelect", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 

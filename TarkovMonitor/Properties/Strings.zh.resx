@@ -1641,4 +1641,16 @@
   <data name="ProtectedValueDecryptFailed" xml:space="preserve">
     <value>无法解密一项受保护的 TarkovTracker 设置</value>
   </data>
+  <data name="TrackerProfileRetrievalFailed" xml:space="preserve">
+    <value>无法获取 Tarkov Tracker 档案，请复制诊断信息查看详情。</value>
+  </data>
+  <data name="TrackerTokenValidationFailed" xml:space="preserve">
+    <value>Tarkov Tracker 令牌验证失败，请复制诊断信息查看详情。</value>
+  </data>
+  <data name="NotificationActionFailed" xml:space="preserve">
+    <value>无法完成通知中的操作。</value>
+  </data>
+  <data name="NotificationSelectionFailed" xml:space="preserve">
+    <value>无法完成通知中的选择操作。</value>
+  </data>
 </root>

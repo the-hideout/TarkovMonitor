@@ -1641,4 +1641,16 @@
   <data name="ProtectedValueDecryptFailed" xml:space="preserve">
     <value>A protected TarkovTracker settings value could not be decrypted.</value>
   </data>
+  <data name="TrackerProfileRetrievalFailed" xml:space="preserve">
+    <value>Tarkov Tracker profile retrieval failed; copy diagnostics for details.</value>
+  </data>
+  <data name="TrackerTokenValidationFailed" xml:space="preserve">
+    <value>Tarkov Tracker token validation failed; copy diagnostics for details.</value>
+  </data>
+  <data name="NotificationActionFailed" xml:space="preserve">
+    <value>A notification action could not be completed.</value>
+  </data>
+  <data name="NotificationSelectionFailed" xml:space="preserve">
+    <value>A notification selection could not be completed.</value>
+  </data>
 </root>

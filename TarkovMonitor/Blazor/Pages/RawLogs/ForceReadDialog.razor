@@ -289,7 +289,7 @@
             }
             catch (Exception ex)
             {
-                messageLog.AddException(LocalizationService.GetString("PastLogUpdatesCompileFailed"), "TM-LOG-001", "CompileTaskUpdates", ex, "LogParser", "PastLogs", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+                messageLog.AddException(new("PastLogUpdatesCompileFailed"), "TM-LOG-001", "CompileTaskUpdates", ex, "LogParser", "PastLogs", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
                 return;
             }
 
@@ -324,7 +324,7 @@
             }
             catch (Exception ex)
             {
-                messageLog.AddException(LocalizationService.GetString("PastLogUpdatesSendFailed"), "TM-API-TRACKER-007", "UpdatePastLogTasks", ex, "TarkovTracker", "PastLogs", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(updateStartedUtc));
+                messageLog.AddException(new("PastLogUpdatesSendFailed"), "TM-API-TRACKER-007", "UpdatePastLogTasks", ex, "TarkovTracker", "PastLogs", $"https://{Properties.Settings.Default.tarkovTrackerDomain}", DiagnosticsService.ElapsedMilliseconds(updateStartedUtc));
             }
         }
         finally
