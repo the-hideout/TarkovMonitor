@@ -1904,6 +1904,42 @@ namespace TarkovMonitor
             }
         }
 
+        // Personal progress reports Tracker availability in `active`, not recorded
+        // acceptance, so a started status cannot be read back.
+        internal static TaskStatus GetTaskStatus(ProgressResponseTask? task) => task switch
+        {
+            { complete: true } => TaskStatus.Finished,
+            { failed: true } => TaskStatus.Failed,
+            _ => TaskStatus.None,
+        };
+
+        private static readonly SemaphoreSlim taskWriteGate = new(1, 1);
+
+        private static async Task SendOrderedTaskStatus(ActiveRequest request, string questId, TaskStatus status)
+        {
+            await taskWriteGate.WaitAsync(request.CancellationToken);
+            try
+            {
+                lock (stateLock)
+                {
+                    if (!IsCurrentLocked(request))
+                    {
+                        throw new InvalidOperationException("Tarkov Tracker profile changed before the task update could be sent");
+                    }
+                    if (status == TaskStatus.Started &&
+                        GetTaskStatus(Progress.data.tasksProgress.Find(task => task.id == questId)) == TaskStatus.Finished)
+                    {
+                        return;
+                    }
+                }
+                await SendTaskStatus(request, questId, status);
+            }
+            finally
+            {
+                taskWriteGate.Release();
+            }
+        }
+
         private static async Task SendTaskStatus(ActiveRequest request, string questId, TaskStatus status)
         {
             if (!IsCurrent(request))
@@ -1950,7 +1986,7 @@ namespace TarkovMonitor
             EftSessionMode? expectedSessionMode = null,
             string? expectedAccountId = null)
         {
-            await SendTaskStatus(
+            await SendOrderedTaskStatus(
                 CaptureActiveRequest(expectedProfileId, expectedSessionMode, expectedAccountId),
                 questId,
                 status);
@@ -1964,7 +2000,7 @@ namespace TarkovMonitor
             string? expectedAccountId = null)
         {
             var request = CaptureActiveRequest(expectedProfileId, expectedSessionMode, expectedAccountId);
-            await SendTaskStatus(request, questId, TaskStatus.Finished);
+            await SendOrderedTaskStatus(request, questId, TaskStatus.Finished);
             try
             {
                 lock (stateLock)
@@ -2018,27 +2054,13 @@ namespace TarkovMonitor
                 expectedAccountId);
         }
 
-        public static async Task<string> SetTaskStarted(
+        public static Task<string> SetTaskStarted(
             string questId,
             string? expectedProfileId = null,
             EftSessionMode? expectedSessionMode = null,
             string? expectedAccountId = null)
         {
-            ActiveRequest request;
-            bool shouldWrite;
-            lock (stateLock)
-            {
-                request = CaptureActiveRequest(expectedProfileId, expectedSessionMode, expectedAccountId);
-                shouldWrite = Progress.data.tasksProgress.Any(taskStatus => taskStatus.id == questId && taskStatus.failed);
-            }
-
-            if (!shouldWrite)
-            {
-                return "task not marked as failed";
-            }
-
-            await SendTaskStatus(request, questId, TaskStatus.Started);
-            return "success";
+            return SetTaskStatus(questId, TaskStatus.Started, expectedProfileId, expectedSessionMode, expectedAccountId);
         }
 
         public static async Task<string> SetTaskStatuses(
@@ -2388,6 +2410,7 @@ namespace TarkovMonitor
             public static TaskStatusBody Completed => new("completed");
             public static TaskStatusBody Uncompleted => new("uncompleted");
             public static TaskStatusBody Failed => new("failed");
+            public static TaskStatusBody Active => new("active");
             public static TaskStatusBody From(TaskStatus code)
             {
                 if (code == TaskStatus.Finished)
@@ -2398,7 +2421,7 @@ namespace TarkovMonitor
                 {
                     return TaskStatusBody.Failed;
                 }
-                return TaskStatusBody.Uncompleted;
+                return code == TaskStatus.Started ? TaskStatusBody.Active : TaskStatusBody.Uncompleted;
             }
             public static TaskStatusBody From(MessageType messageType)
             {
