@@ -1884,17 +1884,32 @@ namespace TarkovMonitor
                 };
                 Progress.data.tasksProgress.Add(storedStatus);
             }
-            storedStatus.complete = status == TaskStatus.Finished;
-            storedStatus.failed = status == TaskStatus.Failed;
-            storedStatus.invalid = false;
-            storedStatus.active = status == TaskStatus.Started;
+            if (status == TaskStatus.Finished && !storedStatus.complete)
+            {
+                storedStatus.complete = true;
+                storedStatus.failed = false;
+                storedStatus.invalid = false;
+            }
+            if (status == TaskStatus.Failed && !storedStatus.failed)
+            {
+                storedStatus.complete = false;
+                storedStatus.failed = true;
+                storedStatus.invalid = false;
+            }
+            if (status == TaskStatus.Started && (storedStatus.failed || storedStatus.invalid || storedStatus.complete))
+            {
+                storedStatus.complete = false;
+                storedStatus.failed = false;
+                storedStatus.invalid = false;
+            }
         }
 
+        // Personal progress reports Tracker availability in `active`, not recorded
+        // acceptance, so a started status cannot be read back.
         internal static TaskStatus GetTaskStatus(ProgressResponseTask? task) => task switch
         {
-            { failed: true } => TaskStatus.Failed,
             { complete: true } => TaskStatus.Finished,
-            { active: true, invalid: false } => TaskStatus.Started,
+            { failed: true } => TaskStatus.Failed,
             _ => TaskStatus.None,
         };
 
@@ -1907,13 +1922,12 @@ namespace TarkovMonitor
             {
                 lock (stateLock)
                 {
-                    if (!IsCurrent(request))
+                    if (!IsCurrentLocked(request))
                     {
                         throw new InvalidOperationException("Tarkov Tracker profile changed before the task update could be sent");
                     }
                     if (status == TaskStatus.Started &&
-                        (!Progress.meta.supportsTaskAcceptance ||
-                         GetTaskStatus(Progress.data.tasksProgress.Find(task => task.id == questId)) == TaskStatus.Started))
+                        GetTaskStatus(Progress.data.tasksProgress.Find(task => task.id == questId)) == TaskStatus.Finished)
                     {
                         return;
                     }
@@ -2077,16 +2091,6 @@ namespace TarkovMonitor
             List<TaskStatusBody> body = new();
             foreach (var kvp in statuses)
             {
-                if (kvp.Value == TaskStatus.Started)
-                {
-                    lock (stateLock)
-                    {
-                        if (!IsCurrent(request) || !Progress.meta.supportsTaskAcceptance)
-                        {
-                            continue;
-                        }
-                    }
-                }
                 TaskStatusBody status = TaskStatusBody.From(kvp.Value);
                 status.id = kvp.Key;
                 body.Add(status);
@@ -2095,10 +2099,6 @@ namespace TarkovMonitor
             {
                 throw new Exception("Tarkov Tracker profile changed before task updates could be sent");
             }
-            if (body.Count == 0)
-            {
-                return "success";
-            }
             try
             {
                 await request.Api.SetTaskStatuses(body, Bearer(request.Token), request.CancellationToken);
@@ -2106,9 +2106,9 @@ namespace TarkovMonitor
                 {
                     if (IsCurrent(request))
                     {
-                        foreach (var sentTask in body)
+                        foreach (var kvp in statuses)
                         {
-                            SyncStoredStatus(sentTask.id!, statuses[sentTask.id!]);
+                            SyncStoredStatus(kvp.Key, kvp.Value);
                         }
                     }
                 }
@@ -2389,7 +2389,6 @@ namespace TarkovMonitor
             public bool complete { get; set; }
             public bool invalid { get; set; }
             public bool failed { get; set; }
-            public bool? active { get; set; }
         }
         public class ProgressResponseHideoutModules    
         {
@@ -2398,7 +2397,6 @@ namespace TarkovMonitor
         }
         public class ProgressResponseMeta
         {
-            public bool supportsTaskAcceptance { get; set; }
             public string self { get; set; }
         }
         public class TaskStatusBody
