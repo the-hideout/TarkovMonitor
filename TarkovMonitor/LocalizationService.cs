@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Resources;
+using Humanizer;
 using Microsoft.Extensions.Localization;
 
 namespace TarkovMonitor
@@ -78,10 +79,20 @@ namespace TarkovMonitor
 
         public string CurrentCulture => CultureInfo.CurrentUICulture.Name;
 
-        // Humanizer ships Simplified Chinese under zh-Hans, with no neutral zh resources.
-        public CultureInfo RelativeTimeCulture => CurrentCulture == "zh"
-            ? CultureInfo.GetCultureInfo("zh-Hans")
-            : CultureInfo.CurrentUICulture;
+        public string FormatRelativeTime(DateTime time)
+        {
+            if (CurrentCulture != "zh")
+            {
+                return time.Humanize(culture: CultureInfo.CurrentUICulture);
+            }
+
+            var utcTime = time.ToUniversalTime();
+            var now = DateTime.UtcNow;
+            // Humanizer ships Simplified Chinese under zh-Hans, with no neutral zh resources.
+            return (now - utcTime).TotalSeconds is >= 0 and < 5
+                ? GetString("JustNow")
+                : utcTime.Humanize(dateToCompareAgainst: now, culture: CultureInfo.GetCultureInfo("zh-Hans"));
+        }
 
         public List<(string Code, string Name)> GetAvailableLanguages()
         {

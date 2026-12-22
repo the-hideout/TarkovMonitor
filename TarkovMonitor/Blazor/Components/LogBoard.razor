@@ -1,5 +1,4 @@
-﻿@using Humanizer
-@implements IDisposable
+﻿@implements IDisposable
 @inject LogRepository logRepository
 @inject LocalizationService LocalizationService
 <MudStack Justify="Justify.FlexStart" AlignItems="AlignItems.Stretch" Class="ma-2" Style="min-width: 0;">
@@ -18,7 +17,7 @@
                     </MudPaper>
                 </div>
                 <div class="d-flex justify-end mt-1">
-                    <MudText Style="font-size: .8em">@line.Time.ToUniversalTime().Humanize(culture: LocalizationService.RelativeTimeCulture)</MudText>
+                    <MudText Style="font-size: .8em">@LocalizationService.FormatRelativeTime(line.Time.ToUniversalTime())</MudText>
                 </div>
             </div>
         }

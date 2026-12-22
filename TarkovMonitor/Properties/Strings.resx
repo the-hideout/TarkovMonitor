@@ -423,6 +423,9 @@
   <data name="ScreenshotKeybindCheckFailed" xml:space="preserve">
     <value>EFT screenshot keybind could not be checked.</value>
   </data>
+  <data name="JustNow" xml:space="preserve">
+    <value>Just now</value>
+  </data>
   <data name="ScavAvailable" xml:space="preserve">
     <value>Your Scav is available.</value>
   </data>
