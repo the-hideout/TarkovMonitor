@@ -78,6 +78,11 @@ namespace TarkovMonitor
 
         public string CurrentCulture => CultureInfo.CurrentUICulture.Name;
 
+        // Humanizer ships Simplified Chinese under zh-Hans, with no neutral zh resources.
+        public CultureInfo RelativeTimeCulture => CurrentCulture == "zh"
+            ? CultureInfo.GetCultureInfo("zh-Hans")
+            : CultureInfo.CurrentUICulture;
+
         public List<(string Code, string Name)> GetAvailableLanguages()
         {
             return new List<(string Code, string Name)>
