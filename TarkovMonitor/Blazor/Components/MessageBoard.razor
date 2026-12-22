@@ -1,5 +1,4 @@
-﻿@using Humanizer;
-@using System.Diagnostics;
+﻿@using System.Diagnostics;
 @using System.Collections.Specialized;
 @using System.Threading
 @implements IDisposable
@@ -46,8 +45,8 @@
                                                 <span class="dashboard-message__protected-label">@protectedValue.Label</span>
                                                  <span class="dashboard-message__protected-value"
                                                        tabindex="0"
-                                                       aria-label="@($"{protectedValue.Label}: {protectedValue.Value}. Protected value revealed on focus.")">
-                                                     <span class="dashboard-message__protected-mask" aria-hidden="true">Hidden - hover to reveal</span>
+                                                       aria-label="@($"{protectedValue.Label}: {protectedValue.Value}{LocalizationService.GetString("ProtectedValueAriaSuffix")}")">
+                                                     <span class="dashboard-message__protected-mask" aria-hidden="true">@LocalizationService.GetString("ProtectedValueHidden")</span>
                                                      <span class="dashboard-message__protected-reveal" aria-hidden="true">@protectedValue.Value</span>
                                                  </span>
                                             </span>
@@ -75,7 +74,7 @@
                     </MudPaper>
                 </div>
                 <div class="d-flex justify-end mt-1">
-                    <MudText Style="font-size: .8em">@message.Time.ToUniversalTime().Humanize()</MudText>
+                    <MudText Style="font-size: .8em">@LocalizationService.FormatRelativeTime(message.Time.ToUniversalTime())</MudText>
                 </div>
             </div>
         }
@@ -213,7 +212,7 @@
             case "quest":
                 return LocalizationService.GetString("Quest");
             default:
-                return "Info";
+                return LocalizationService.GetString("InfoTitle");
         }
     }
 
@@ -299,7 +298,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddException("A notification action could not be completed.", "TM-UI-ACTION-001", "MessageButton", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("NotificationActionFailed"), "TM-UI-ACTION-001", "MessageButton", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 
@@ -317,7 +316,7 @@
         }
         catch (Exception ex)
         {
-            messageLog.AddException("A notification selection could not be completed.", "TM-UI-ACTION-002", "MessageSelect", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
+            messageLog.AddException(new("NotificationSelectionFailed"), "TM-UI-ACTION-002", "MessageSelect", ex, "UI", "Action", durationMilliseconds: DiagnosticsService.ElapsedMilliseconds(startedUtc));
         }
     }
 

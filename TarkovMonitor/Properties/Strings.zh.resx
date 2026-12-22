@@ -124,55 +124,55 @@
     <value>通知</value>
   </data>
   <data name="NotificationsPlaybackDevice" xml:space="preserve">
-    <value>通知播放设备</value>
+    <value>提示音播放设备</value>
   </data>
   <data name="RaidStartingAudioNotification" xml:space="preserve">
-    <value>战局开始音频通知</value>
+    <value>战局开始提示音</value>
   </data>
   <data name="MatchFoundAudioNotification" xml:space="preserve">
-    <value>找到战局音频通知</value>
+    <value>匹配成功提示音</value>
   </data>
   <data name="RestartTasksAudioReminder" xml:space="preserve">
-    <value>重启任务音频通知</value>
+    <value>任务重启提醒</value>
   </data>
   <data name="RunthroughPeriodAudioReminder" xml:space="preserve">
-    <value>匆匆撤离时段音频通知</value>
+    <value>匆匆撤离倒计时结束提醒</value>
   </data>
   <data name="AirFilterAudioReminders" xml:space="preserve">
-    <value>过滤吸收器音频通知</value>
+    <value>空气过滤器开关提醒</value>
   </data>
   <data name="QuestItemReminderAudioNotification" xml:space="preserve">
-    <value>任务物品提醒音频通知</value>
+    <value>任务物品提醒</value>
   </data>
   <data name="ScavCooldownReminders" xml:space="preserve">
-    <value>Scav 冷却提醒</value>
+    <value>Scav 冷却结束提醒</value>
   </data>
   <data name="ScavKarma" xml:space="preserve">
     <value>Scav 声望</value>
   </data>
   <data name="RunthroughTime" xml:space="preserve">
-    <value>匆匆撤离时间（时:分:秒）</value>
+    <value>匆匆撤离倒计时（时:分:秒）</value>
   </data>
   <data name="WindowBehavior" xml:space="preserve">
-    <value>窗口行为</value>
+    <value>窗口设置</value>
   </data>
   <data name="StartTarkovMonitorMinimized" xml:space="preserve">
-    <value>启动 Tarkov Monitor 时最小化</value>
+    <value>启动时最小化 Tarkov Monitor</value>
   </data>
   <data name="MinimizeToSystemTray" xml:space="preserve">
     <value>最小化到系统托盘</value>
   </data>
   <data name="StayOnTop" xml:space="preserve">
-    <value>保持置顶</value>
+    <value>窗口置顶</value>
   </data>
   <data name="SkipTarkovDevSplashLogo" xml:space="preserve">
-    <value>跳过 Tarkov.dev 启动画面 Logo</value>
+    <value>跳过 Tarkov.dev 启动画面</value>
   </data>
   <data name="DataCollection" xml:space="preserve">
     <value>数据收集</value>
   </data>
   <data name="SubmitQueueTimeData" xml:space="preserve">
-    <value>提交排队时间数据</value>
+    <value>提交排队时长数据</value>
   </data>
   <data name="TarkovTracker" xml:space="preserve">
     <value>TarkovTracker</value>
@@ -190,28 +190,28 @@
     <value>Tarkov Tracker 服务</value>
   </data>
   <data name="TarkovTrackerServiceHelperText" xml:space="preserve">
-    <value>要使用的 Tarkov Tracker 服务</value>
+    <value>选择要使用的 Tarkov Tracker 服务</value>
   </data>
   <data name="TarkovDevWebsiteRemote" xml:space="preserve">
-    <value>Tarkov.dev 网站远程</value>
+    <value>Tarkov.dev 网页联动</value>
   </data>
   <data name="RemoteID" xml:space="preserve">
     <value>远程 ID</value>
   </data>
   <data name="SwitchToTarkovDevMapOnRaidLoad" xml:space="preserve">
-    <value>在战局加载时切换到 Tarkov.dev 地图</value>
+    <value>加载战局时切换到 Tarkov.dev 地图</value>
   </data>
   <data name="SwitchToTarkovDevMapOnPositionUpdate" xml:space="preserve">
-    <value>在位置更新时切换到 Tarkov.dev 地图 （通过截图）</value>
+    <value>通过截图更新位置时切换到 Tarkov.dev 地图</value>
   </data>
   <data name="AutomaticallyDeleteScreenshotsAfterRaid" xml:space="preserve">
-    <value>战局结束后自动删除拍摄的截图</value>
+    <value>战局结束后自动删除本局截图</value>
   </data>
   <data name="OfflineMap" xml:space="preserve">
-    <value>离线模式地图</value>
+    <value>离线战局地图</value>
   </data>
   <data name="MapToUseForOfflineRaids" xml:space="preserve">
-    <value>用于离线战局的地图</value>
+    <value>选择离线战局使用的地图</value>
   </data>
   <data name="None" xml:space="preserve">
     <value>无</value>
@@ -220,16 +220,16 @@
     <value>日志文件夹</value>
   </data>
   <data name="DontChangeThisUnlessYouReallyKnowWhatYoureDoing" xml:space="preserve">
-    <value>除非你真的知道自己在做什么，否则不要更改此项。</value>
+    <value>如无特殊需要，请勿更改日志文件夹。</value>
   </data>
   <data name="ResetToDefault" xml:space="preserve">
-    <value>重置为默认值</value>
+    <value>恢复默认设置</value>
   </data>
   <data name="InitialSetup" xml:space="preserve">
     <value>初始设置</value>
   </data>
   <data name="ReadPastLogs" xml:space="preserve">
-    <value>读取过往日志</value>
+    <value>读取历史日志</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>语言</value>
@@ -238,7 +238,7 @@
     <value>选择语言</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
-    <value>仪表板</value>
+    <value>概览</value>
   </data>
   <data name="Stats" xml:space="preserve">
     <value>统计</value>
@@ -298,16 +298,16 @@
     <value>清除数据</value>
   </data>
   <data name="FleaMarketSales" xml:space="preserve">
-    <value>跳蚤市场销售</value>
+    <value>跳蚤市场销售额</value>
   </data>
   <data name="Raids" xml:space="preserve">
-    <value>战局</value>
+    <value>各地图战局数</value>
   </data>
   <data name="CustomLogData" xml:space="preserve">
     <value>自定义日志数据</value>
   </data>
   <data name="ReadPreviousLogs" xml:space="preserve">
-    <value>读取先前日志</value>
+    <value>读取历史日志</value>
   </data>
   <data name="OpenLogsFolder" xml:space="preserve">
     <value>打开日志文件夹</value>
@@ -316,22 +316,22 @@
     <value>当前档案</value>
   </data>
   <data name="IfYouWantToUpdateProgressForDifferentProfile" xml:space="preserve">
-    <value>如果你想为其他档案更新进度，请在游戏中激活该档案。</value>
+    <value>如需更新其他档案的进度，请先在游戏中切换到对应档案。</value>
   </data>
   <data name="ReadPreviousLogsLabel" xml:space="preserve">
-    <value>读取先前日志</value>
+    <value>读取历史日志</value>
   </data>
   <data name="ChooseStartingPointHelperText" xml:space="preserve">
-    <value>选择读取日志的起始点</value>
+    <value>选择开始读取日志的时间</value>
   </data>
   <data name="SelectStartingPointDescription" xml:space="preserve">
-    <value>选择一个起始点来读取先前的日志并更新你的任务进度。从该点开始，相同档案的所有后续日志将被读取，并且该累积进度将同步到 Tarkov Tracker。</value>
+    <value>Tarkov Monitor 会从所选时间开始读取当前档案的日志，汇总任务进度并同步到 Tarkov Tracker。</value>
   </data>
   <data name="WarningMessage" xml:space="preserve">
-    <value>警告：如果你选择了无效的起始日期，可能会弄乱你在 Tarkov Tracker 保存的任务进度，请谨慎操作。</value>
+    <value>警告：选错起始日期可能会覆盖你在 Tarkov Tracker 中保存的任务进度。</value>
   </data>
   <data name="CouldNotFindEFTInstallation" xml:space="preserve">
-    <value>找不到《逃离塔科夫》的安装位置，或者不存在任何日志。</value>
+    <value>未找到《逃离塔科夫》的安装目录或日志文件。</value>
   </data>
   <data name="NotFound" xml:space="preserve">
     <value>未找到</value>
@@ -340,43 +340,43 @@
     <value>确定要清除所有数据吗？此操作无法撤销。</value>
   </data>
   <data name="CustomRaidStartingSound" xml:space="preserve">
-    <value>自定义战局开始音效</value>
+    <value>自定义战局开始提示音</value>
   </data>
   <data name="CustomMatchFoundSound" xml:space="preserve">
-    <value>自定义找到战局音效</value>
+    <value>自定义匹配成功提示音</value>
   </data>
   <data name="CustomRestartTasksSound" xml:space="preserve">
-    <value>自定义重启任务音效</value>
+    <value>自定义任务重启提示音</value>
   </data>
   <data name="CustomRunthroughPeriodSound" xml:space="preserve">
-    <value>自定义匆匆撤离时段音效</value>
+    <value>自定义匆匆撤离倒计时结束提示音</value>
   </data>
   <data name="CustomAirFilterOnSound" xml:space="preserve">
-    <value>自定义过滤吸收器开启音效</value>
+    <value>自定义空气过滤器开启提示音</value>
   </data>
   <data name="CustomAirFilterOffSound" xml:space="preserve">
-    <value>自定义过滤吸收器关闭音效</value>
+    <value>自定义空气过滤器关闭提示音</value>
   </data>
   <data name="CustomScavCooldownSound" xml:space="preserve">
-    <value>自定义 Scav 冷却音效</value>
+    <value>自定义 Scav 冷却结束提示音</value>
   </data>
   <data name="YouArentInAGroupOrHavePartyMembersYet" xml:space="preserve">
-    <value>你尚未加入小队，或还没有队员。</value>
+    <value>你还没有加入小队，暂无队员信息。</value>
   </data>
   <data name="TimeInRaid" xml:space="preserve">
-    <value>战局内时间</value>
+    <value>战局已用时间</value>
   </data>
   <data name="RunthroughPeriod" xml:space="preserve">
-    <value>匆匆撤离时段</value>
+    <value>匆匆撤离倒计时</value>
   </data>
   <data name="ScavCooldown" xml:space="preserve">
     <value>Scav 冷却</value>
   </data>
   <data name="ThereArentAnyMessagesYet" xml:space="preserve">
-    <value>目前没有任何消息。</value>
+    <value>暂无消息</value>
   </data>
   <data name="FleaMarketSale" xml:space="preserve">
-    <value>跳蚤市场销售</value>
+    <value>跳蚤市场成交</value>
   </data>
   <data name="Debug" xml:space="preserve">
     <value>调试</value>
@@ -391,15 +391,1266 @@
     <value>任务</value>
   </data>
   <data name="RetrievedDataFromTarkovDev" xml:space="preserve">
-    <value>从 tarkov.dev 获取了 {0} 个物品, {1} 张地图, {2} 个商人, {3} 个任务, 和 {4} 个藏身处工作站（{5}）</value>
+    <value>已从 tarkov.dev 获取 {5} 数据：{0} 种物品、{1} 张地图、{2} 名商人、{3} 个任务和 {4} 个藏身处工作站</value>
   </data>
   <data name="ToAutomaticallyTrackTaskProgress" xml:space="preserve">
-    <value>要自动追踪任务进度，请在设置中分配你的 Tarkov Tracker 令牌</value>
+    <value>尚未分配 API 令牌。如需自动追踪任务进度，请在“设置”中导入或分配 API 令牌。</value>
   </data>
   <data name="UsingProfile" xml:space="preserve">
     <value>正在使用 {0} 档案</value>
   </data>
   <data name="RetrievedDataFromTarkovTracker" xml:space="preserve">
-    <value>从 Tarkov Tracker 获取了 {0} 等级 {1} {2}（{3}）进度</value>
+    <value>已从 Tarkov Tracker 获取 {0} 的任务进度（{1} 级，{2}，{3}）</value>
+  </data>
+  <data name="NoScreenshotKeybound" xml:space="preserve">
+    <value>尚未设置 EFT 截图快捷键。请在游戏中设置快捷键，以便通过截图在 tarkov.dev 地图上更新位置。</value>
+  </data>
+  <data name="ScreenshotKeyboundIncorrectly" xml:space="preserve">
+    <value>EFT 截图快捷键设置有误。请在游戏中重新设置，以便通过截图在 tarkov.dev 地图上更新位置。</value>
+  </data>
+  <data name="ScreenshotKeybindCheckFailed" xml:space="preserve">
+    <value>无法检查 EFT 截图快捷键设置</value>
+  </data>
+  <data name="JustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="ScavAvailable" xml:space="preserve">
+    <value>Scav 已可出击</value>
+  </data>
+  <data name="RunthroughPeriodOver" xml:space="preserve">
+    <value>匆匆撤离倒计时已结束</value>
+  </data>
+  <data name="DeletedOneRaidScreenshot" xml:space="preserve">
+    <value>已删除 {0} 张战局截图</value>
+  </data>
+  <data name="DeletedRaidScreenshots" xml:space="preserve">
+    <value>已删除 {0} 张战局截图</value>
+  </data>
+  <data name="RaidScreenshotsDeleteFailed" xml:space="preserve">
+    <value>无法删除战局截图</value>
+  </data>
+  <data name="RaidScreenshotsButtonOne" xml:space="preserve">
+    <value>删除 {0} 张战局截图</value>
+  </data>
+  <data name="RaidScreenshotsButtonMany" xml:space="preserve">
+    <value>删除 {0} 张战局截图</value>
+  </data>
+  <data name="RaidEndedOn" xml:space="preserve">
+    <value>{0} 的战局已结束</value>
+  </data>
+  <data name="MinimizeAtStartupFailed" xml:space="preserve">
+    <value>启动时无法最小化窗口</value>
+  </data>
+  <data name="GameLogMonitoringStartFailed" xml:space="preserve">
+    <value>无法启动游戏日志监控</value>
+  </data>
+  <data name="UpdateCheckStartFailed" xml:space="preserve">
+    <value>无法开始检查更新</value>
+  </data>
+  <data name="CurrentPositionOn" xml:space="preserve">
+    <value>当前位置（{0}）：x={1}，y={2}，z={3}</value>
+  </data>
+  <data name="TarkovDevUnavailableNoResend" xml:space="preserve">
+    <value>暂时无法连接 tarkov.dev，消息未重发。下次使用时会自动重连。</value>
+  </data>
+  <data name="UpdateCheckFailedCopyDiagnostics" xml:space="preserve">
+    <value>检查更新失败。请复制诊断信息查看详情。</value>
+  </data>
+  <data name="PlayerProfileLookupFailed" xml:space="preserve">
+    <value>查询玩家档案失败。请复制诊断信息查看详情。</value>
+  </data>
+  <data name="TarkovDevRefreshFailed" xml:space="preserve">
+    <value>自动刷新 tarkov.dev 数据失败。请复制诊断信息查看详情。</value>
+  </data>
+  <data name="TaskFailedRestartRequired" xml:space="preserve">
+    <value>任务“{0}”失败，请重新开始该任务</value>
+  </data>
+  <data name="RaidStartProcessingFailed" xml:space="preserve">
+    <value>处理战局开始事件时出错</value>
+  </data>
+  <data name="GroupInviteAccepted" xml:space="preserve">
+    <value>{0}（{1}，{2} 级）接受了组队邀请</value>
+  </data>
+  <data name="TarkovDevDataUpdateFailedForSession" xml:space="preserve">
+    <value>无法从 tarkov.dev 更新 {0} 数据。请复制诊断信息查看详情。</value>
+  </data>
+  <data name="EftSessionConfirmed" xml:space="preserve">
+    <value>已确认 EFT 会话：{0}</value>
+  </data>
+  <data name="UnknownMap" xml:space="preserve">
+    <value>未知地图</value>
+  </data>
+  <data name="MatchingCompleteOn" xml:space="preserve">
+    <value>{0} 匹配成功，耗时 {1} 秒</value>
+  </data>
+  <data name="MatchingStarted" xml:space="preserve">
+    <value>开始匹配</value>
+  </data>
+  <data name="MatchingStartedOn" xml:space="preserve">
+    <value>开始匹配地图：{0}</value>
+  </data>
+  <data name="LogEventStoreFailed" xml:space="preserve">
+    <value>无法保存游戏日志事件</value>
+  </data>
+  <data name="TaskCompleted" xml:space="preserve">
+    <value>任务完成：{0}</value>
+  </data>
+  <data name="TrackerTaskProgressUpdateFailed" xml:space="preserve">
+    <value>无法更新 Tarkov Tracker 中的任务进度</value>
+  </data>
+  <data name="TaskFailed" xml:space="preserve">
+    <value>任务失败：{0}</value>
+  </data>
+  <data name="TaskStarted" xml:space="preserve">
+    <value>任务开始：{0}</value>
+  </data>
+  <data name="FleaSold" xml:space="preserve">
+    <value>{0} 花费 {3} 购买了 {2} × {1}</value>
+  </data>
+  <data name="FleaOfferExpired" xml:space="preserve">
+    <value>你的挂单已过期：{0} × {1}</value>
+  </data>
+  <data name="EftMonitoringFailed" xml:space="preserve">
+    <value>监控 EFT 时出错。请复制诊断信息查看详情。</value>
+  </data>
+  <data name="PausedOneMusicSession" xml:space="preserve">
+    <value>已暂停 {0} 路音乐播放</value>
+  </data>
+  <data name="PausedMusicSessions" xml:space="preserve">
+    <value>已暂停 {0} 路音乐播放</value>
+  </data>
+  <data name="MediaPauseFailed" xml:space="preserve">
+    <value>进入战局时无法暂停媒体播放</value>
+  </data>
+  <data name="ResumedOneMusicSession" xml:space="preserve">
+    <value>已恢复 {0} 路音乐播放</value>
+  </data>
+  <data name="ResumedMusicSessions" xml:space="preserve">
+    <value>已恢复 {0} 路音乐播放</value>
+  </data>
+  <data name="MediaResumeFailed" xml:space="preserve">
+    <value>战局结束后无法恢复媒体播放</value>
+  </data>
+  <data name="StartingRaidOn" xml:space="preserve">
+    <value>即将在 {1} 开始 {0} 战局</value>
+  </data>
+  <data name="StartingRaidChooseMap" xml:space="preserve">
+    <value>即将开始 {0} 战局，请选择地图：</value>
+  </data>
+  <data name="ChooseMap" xml:space="preserve">
+    <value>选择地图</value>
+  </data>
+  <data name="SetMap" xml:space="preserve">
+    <value>设置地图</value>
+  </data>
+  <data name="ReenteringRaidOn" xml:space="preserve">
+    <value>正在重新连接到 {0} 的战局</value>
+  </data>
+  <data name="ReportGoons" xml:space="preserve">
+    <value>上报 Goons</value>
+  </data>
+  <data name="ReportedGoonsOn" xml:space="preserve">
+    <value>已上报 Goons 目击地点：{0}</value>
+  </data>
+  <data name="GoonsReportFailed" xml:space="preserve">
+    <value>无法提交 Goons 目击报告</value>
+  </data>
+  <data name="ReportGoonsOn" xml:space="preserve">
+    <value>上报 Goons 目击地点：{0}</value>
+  </data>
+  <data name="GoonsReportConfirmHtml" xml:space="preserve">
+    <value>&lt;p&gt;请仅在本局亲眼见到 Goons 后提交报告。&lt;/p&gt;&lt;p&gt;&lt;strong&gt;注意：&lt;/strong&gt;提交报告即表示你同意我们收集你的 IP 地址和 EFT 账户 ID，用于核实报告。&lt;/p&gt;</value>
+  </data>
+  <data name="SubmitReport" xml:space="preserve">
+    <value>提交报告</value>
+  </data>
+  <data name="LeftRaidOn" xml:space="preserve">
+    <value>已离开 {0} 的战局</value>
+  </data>
+  <data name="RaidExitProcessingFailed" xml:space="preserve">
+    <value>处理战局退出事件时出错</value>
+  </data>
+  <data name="MinimizeToTrayFailed" xml:space="preserve">
+    <value>无法将窗口最小化到系统托盘</value>
+  </data>
+  <data name="RestoreFromTrayFailed" xml:space="preserve">
+    <value>无法从系统托盘还原窗口</value>
+  </data>
+  <data name="CopyDiagnostics" xml:space="preserve">
+    <value>复制诊断信息</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>反馈问题</value>
+  </data>
+  <data name="DiagnosticsCopiedSnack" xml:space="preserve">
+    <value>已将脱敏后的诊断信息复制到剪贴板</value>
+  </data>
+  <data name="DiagnosticsCopyFailedSnack" xml:space="preserve">
+    <value>无法将诊断信息复制到剪贴板，请重试</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="MessageShortenedSuffix" xml:space="preserve">
+    <value>[消息过长，Tarkov Monitor 已截断部分内容]</value>
+  </data>
+  <data name="RepeatedOccurrencesSuffix" xml:space="preserve">
+    <value>（重复出现 {0} 次）</value>
+  </data>
+  <data name="RaidCompletedTimeInRaid" xml:space="preserve">
+    <value>战局结束，本局用时 {0}</value>
+  </data>
+  <data name="DefaultDevice" xml:space="preserve">
+    <value>默认设备</value>
+  </data>
+  <data name="UpdateAvailableInstall" xml:space="preserve">
+    <value>Tarkov Monitor {0} 已发布。反馈问题前，请先安装新版本。</value>
+  </data>
+  <data name="UpdateAvailableDownload" xml:space="preserve">
+    <value>Tarkov Monitor {0} 已发布。反馈问题前，请先下载新版本。</value>
+  </data>
+  <data name="ViewTheRelease" xml:space="preserve">
+    <value>查看发布页</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>安装并重启</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>安装更新</value>
+  </data>
+  <data name="InstallUpdateConfirmHtml" xml:space="preserve">
+    <value>Tarkov Monitor 将下载版本 {0}，随后自动关闭并重新启动以完成安装。&lt;br /&gt;&lt;br /&gt;请勿在战局中安装更新。</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="NotNow" xml:space="preserve">
+    <value>暂不安装</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>正在准备下载 Tarkov Monitor {0}……</value>
+  </data>
+  <data name="UpdateReadyRestarting" xml:space="preserve">
+    <value>Tarkov Monitor {0} 已就绪，正在重启……</value>
+  </data>
+  <data name="UpdateCancelled" xml:space="preserve">
+    <value>更新已取消。</value>
+  </data>
+  <data name="UpdateInstallFailedDownloadManually" xml:space="preserve">
+    <value>无法安装 Tarkov Monitor {0}，请通过上方链接手动下载。</value>
+  </data>
+  <data name="UpdateInstallFailedCopyDiagnostics" xml:space="preserve">
+    <value>安装更新失败。请复制诊断信息查看详情。</value>
+  </data>
+  <data name="UpdateStillAvailable" xml:space="preserve">
+    <value>{0}你仍可安装 Tarkov Monitor {1}。</value>
+  </data>
+  <data name="DownloadingWithPercent" xml:space="preserve">
+    <value>正在下载 Tarkov Monitor {0}…… {1}%（{2} / {3}）</value>
+  </data>
+  <data name="DownloadingWithSize" xml:space="preserve">
+    <value>正在下载 Tarkov Monitor {0}…… {1}</value>
+  </data>
+  <data name="VerifyingDownload" xml:space="preserve">
+    <value>正在校验 Tarkov Monitor {0} 安装包……</value>
+  </data>
+  <data name="UnpackingUpdate" xml:space="preserve">
+    <value>正在解压 Tarkov Monitor {0}……</value>
+  </data>
+  <data name="ReadyToInstall" xml:space="preserve">
+    <value>Tarkov Monitor {0} 已准备好安装</value>
+  </data>
+  <data name="ApplierMissingDirectories" xml:space="preserve">
+    <value>更新程序缺少源目录或目标目录。</value>
+  </data>
+  <data name="ApplierMissingPayload" xml:space="preserve">
+    <value>找不到已下载的更新文件：{0}</value>
+  </data>
+  <data name="ApplierExitTimeout" xml:space="preserve">
+    <value>Tarkov Monitor 未能及时退出，因此未安装更新。</value>
+  </data>
+  <data name="ApplierInstallFailedIntro" xml:space="preserve">
+    <value>Tarkov Monitor 更新失败，已保留原版本。</value>
+  </data>
+  <data name="ApplierManualDownloadHint" xml:space="preserve">
+    <value>请前往发布页手动下载新版本。</value>
+  </data>
+  <data name="ApplierFailureTitle" xml:space="preserve">
+    <value>Tarkov Monitor 更新失败</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="LastProfileLoaded" xml:space="preserve">
+    <value>当前或上次使用的档案</value>
+  </data>
+  <data name="NoActiveEftSessionRecognized" xml:space="preserve">
+    <value>未检测到游戏会话，请启动《逃离塔科夫》。</value>
+  </data>
+  <data name="WebsiteAlreadyConnectedMsg" xml:space="preserve">
+    <value>网站已连接</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="AccountId" xml:space="preserve">
+    <value>账户 ID</value>
+  </data>
+  <data name="AccountIdAria" xml:space="preserve">
+    <value>账户 ID {0}</value>
+  </data>
+  <data name="AccountIdValue" xml:space="preserve">
+    <value>账户 ID：{0}</value>
+  </data>
+  <data name="AccountNumber" xml:space="preserve">
+    <value>账户 {0}</value>
+  </data>
+  <data name="ModeLabel" xml:space="preserve">
+    <value>游戏模式</value>
+  </data>
+  <data name="ModesLabel" xml:space="preserve">
+    <value>游戏模式</value>
+  </data>
+  <data name="LastPlayed" xml:space="preserve">
+    <value>上次游戏时间</value>
+  </data>
+  <data name="LastPlayedWithDate" xml:space="preserve">
+    <value>上次游戏时间：{0}</value>
+  </data>
+  <data name="ProfileLabel" xml:space="preserve">
+    <value>档案</value>
+  </data>
+  <data name="ProfileIdLabel" xml:space="preserve">
+    <value>档案 ID</value>
+  </data>
+  <data name="ProfileNicknameLabel" xml:space="preserve">
+    <value>档案昵称</value>
+  </data>
+  <data name="ProfileShortId" xml:space="preserve">
+    <value>档案 …{0}</value>
+  </data>
+  <data name="CharacterName" xml:space="preserve">
+    <value>角色名</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="SetName" xml:space="preserve">
+    <value>设置名称</value>
+  </data>
+  <data name="SaveName" xml:space="preserve">
+    <value>保存名称</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>分配</value>
+  </data>
+  <data name="Reassign" xml:space="preserve">
+    <value>重新分配</value>
+  </data>
+  <data name="Unbind" xml:space="preserve">
+    <value>解绑</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>交换</value>
+  </data>
+  <data name="Move" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="SelectLabel" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="CurrentLabel" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="AlreadyAssigned" xml:space="preserve">
+    <value>已分配</value>
+  </data>
+  <data name="NotAssigned" xml:space="preserve">
+    <value>未分配</value>
+  </data>
+  <data name="Unassigned" xml:space="preserve">
+    <value>未分配</value>
+  </data>
+  <data name="Assigned" xml:space="preserve">
+    <value>已分配</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>已验证</value>
+  </data>
+  <data name="VerifiedState" xml:space="preserve">
+    <value>已验证</value>
+  </data>
+  <data name="UnverifiedRecoveredState" xml:space="preserve">
+    <value>已恢复但尚未验证</value>
+  </data>
+  <data name="VerifyOnAssign" xml:space="preserve">
+    <value>分配时验证</value>
+  </data>
+  <data name="NoKeyAssigned" xml:space="preserve">
+    <value>未分配令牌</value>
+  </data>
+  <data name="KeyAlreadyAssigned" xml:space="preserve">
+    <value>已有令牌</value>
+  </data>
+  <data name="MoveKey" xml:space="preserve">
+    <value>移动令牌</value>
+  </data>
+  <data name="SwapKeys" xml:space="preserve">
+    <value>交换令牌</value>
+  </data>
+  <data name="ManualAssignmentOnly" xml:space="preserve">
+    <value>仅限手动分配</value>
+  </data>
+  <data name="NoNickname" xml:space="preserve">
+    <value>未设置昵称</value>
+  </data>
+  <data name="ScanProfiles" xml:space="preserve">
+    <value>扫描档案</value>
+  </data>
+  <data name="ScanProfilesAria" xml:space="preserve">
+    <value>从 EFT 历史日志中查找档案</value>
+  </data>
+  <data name="ScanProfilesTrail" xml:space="preserve">
+    <value>可从历史日志中查找档案，或直接用所需的档案启动 EFT。</value>
+  </data>
+  <data name="ScanProfilesTooltip" xml:space="preserve">
+    <value>从 EFT 历史日志中读取账户、档案、游戏模式和上次游戏时间。扫描时不会重新处理任务记录。</value>
+  </data>
+  <data name="ChooseAnotherEftProfile" xml:space="preserve">
+    <value>请选择其他 EFT 档案。</value>
+  </data>
+  <data name="ChooseEftProfile" xml:space="preserve">
+    <value>请选择一个 EFT 档案。</value>
+  </data>
+  <data name="RecoveredKeyRequiresVerification" xml:space="preserve">
+    <value>请先验证恢复的令牌，再分配给档案。</value>
+  </data>
+  <data name="OnlyProfilesForGameModeShown" xml:space="preserve">
+    <value>这里只列出已保存且与令牌游戏模式相符的档案。</value>
+  </data>
+  <data name="ReviewAssignment" xml:space="preserve">
+    <value>核对分配信息</value>
+  </data>
+  <data name="SwapWarning" xml:space="preserve">
+    <value>所选档案已有令牌。确认后，两个档案将互换令牌，昵称也会随令牌一起交换。两个档案仍各有一个令牌。</value>
+  </data>
+  <data name="MoveKeyConfirmation" xml:space="preserve">
+    <value>此令牌将转移到所选档案。</value>
+  </data>
+  <data name="NicknameMovesWithKey" xml:space="preserve">
+    <value>档案昵称也会一并转移。</value>
+  </data>
+  <data name="AssignKeyConfirmation" xml:space="preserve">
+    <value>该令牌将分配给所选档案。</value>
+  </data>
+  <data name="ScanningPastLogs" xml:space="preserve">
+    <value>正在扫描 EFT 历史日志……</value>
+  </data>
+  <data name="NoMatchingProfilesLead" xml:space="preserve">
+    <value>尚未保存任何 {0} 档案。</value>
+  </data>
+  <data name="NoMatchingProfilesLeadReassign" xml:space="preserve">
+    <value>没有其他可用的 {0} 档案。</value>
+  </data>
+  <data name="NoEftProfilesFound" xml:space="preserve">
+    <value>未在历史日志中找到 EFT 档案。</value>
+  </data>
+  <data name="ScanFoundSkeleton" xml:space="preserve">
+    <value>找到 {0} 个{1}，更新了 {2} 条{3}</value>
+  </data>
+  <data name="ProfileSingular" xml:space="preserve">
+    <value>档案</value>
+  </data>
+  <data name="ProfilePlural" xml:space="preserve">
+    <value>档案</value>
+  </data>
+  <data name="SavedEntrySingular" xml:space="preserve">
+    <value>已保存的记录</value>
+  </data>
+  <data name="SavedEntryPlural" xml:space="preserve">
+    <value>已保存的记录</value>
+  </data>
+  <data name="ScanProfilesFailed" xml:space="preserve">
+    <value>无法扫描档案：{0}</value>
+  </data>
+  <data name="LinkedToEftProfile" xml:space="preserve">
+    <value>已关联此 EFT 档案。</value>
+  </data>
+  <data name="KeyUsedWhenActive" xml:space="preserve">
+    <value>当你使用下方所列的账户、档案和游戏模式时，Tarkov Monitor 会使用此令牌。</value>
+  </data>
+  <data name="BindingDetails" xml:space="preserve">
+    <value>绑定详情</value>
+  </data>
+  <data name="ApiTokenBindingDetails" xml:space="preserve">
+    <value>API 令牌绑定详情</value>
+  </data>
+  <data name="QuarantinedKeyWarning" xml:space="preserve">
+    <value>此令牌关联的档案信息无效或相互冲突。请移除令牌并重新导入，再进行分配。</value>
+  </data>
+  <data name="ManageKey" xml:space="preserve">
+    <value>管理令牌</value>
+  </data>
+  <data name="ReassignDescription" xml:space="preserve">
+    <value>将令牌和昵称转移到其他档案，或与该档案的令牌互换。</value>
+  </data>
+  <data name="ReassignTitleQuarantined" xml:space="preserve">
+    <value>当前绑定无效，请先修复或移除绑定，再重新分配令牌</value>
+  </data>
+  <data name="ReassignTitleNormal" xml:space="preserve">
+    <value>将令牌转移到另一个已保存的档案，或与该档案的令牌互换</value>
+  </data>
+  <data name="UnbindTitle" xml:space="preserve">
+    <value>保留令牌，停止使用</value>
+  </data>
+  <data name="UnbindDescription" xml:space="preserve">
+    <value>停止使用此令牌，但仍将其保存在本机。</value>
+  </data>
+  <data name="RemoveTitle" xml:space="preserve">
+    <value>从本机删除此令牌</value>
+  </data>
+  <data name="RemoveDescription" xml:space="preserve">
+    <value>从本机删除此令牌。</value>
+  </data>
+  <data name="StorageMustBeRepaired" xml:space="preserve">
+    <value>请先修复令牌存储，再执行此操作。</value>
+  </data>
+  <data name="AddOrgTokenHeading" xml:space="preserve">
+    <value>添加 TarkovTracker.org API 令牌。</value>
+  </data>
+  <data name="VerifyBeforeSaving" xml:space="preserve">
+    <value>Tarkov Monitor 会验证令牌并识别对应的游戏模式，再将令牌保存到“未分配”列表。</value>
+  </data>
+  <data name="OrgTokenLabel" xml:space="preserve">
+    <value>TarkovTracker.org API 令牌</value>
+  </data>
+  <data name="PasteFullKey" xml:space="preserve">
+    <value>请粘贴从 TarkovTracker.org 复制的完整令牌，不要修改内容。</value>
+  </data>
+  <data name="Verifying" xml:space="preserve">
+    <value>正在验证</value>
+  </data>
+  <data name="TryAgainIn" xml:space="preserve">
+    <value>{0} 秒后可重试</value>
+  </data>
+  <data name="VerifyAndSave" xml:space="preserve">
+    <value>验证并保存</value>
+  </data>
+  <data name="GenerateTokenLink" xml:space="preserve">
+    <value>前往 Tarkov Tracker 生成新的 API 令牌</value>
+  </data>
+  <data name="SanitizedReportAdded" xml:space="preserve">
+    <value> 已将脱敏后的错误报告添加到“消息”中，反馈问题时可复制使用。</value>
+  </data>
+  <data name="ConfirmThisChange" xml:space="preserve">
+    <value>确认修改</value>
+  </data>
+  <data name="CheckTokenDetails" xml:space="preserve">
+    <value>请核对 API 令牌信息后再继续。</value>
+  </data>
+  <data name="AccountOverview" xml:space="preserve">
+    <value>账户概览</value>
+  </data>
+  <data name="AccountOverviewDescription" xml:space="preserve">
+    <value>下方列出了分配给此 EFT 账户的 API 令牌。</value>
+  </data>
+  <data name="AccountDetails" xml:space="preserve">
+    <value>账户详情</value>
+  </data>
+  <data name="ChangeAccountNicknameHeading" xml:space="preserve">
+    <value>修改账户昵称</value>
+  </data>
+  <data name="SetAccountNicknameHeading" xml:space="preserve">
+    <value>设置 EFT 账户昵称</value>
+  </data>
+  <data name="AccountNicknameNote" xml:space="preserve">
+    <value>此昵称会显示在账户 {0} 的所有档案中，方便你识别账户。游戏内的显示名称不会改变。</value>
+  </data>
+  <data name="AccountNickname" xml:space="preserve">
+    <value>账户昵称</value>
+  </data>
+  <data name="MainAccountPlaceholder" xml:space="preserve">
+    <value>主账户</value>
+  </data>
+  <data name="NicknameHelp" xml:space="preserve">
+    <value>昵称长度为 1 至 32 个字符，之后可以修改。</value>
+  </data>
+  <data name="NicknameLengthError" xml:space="preserve">
+    <value>请输入 1 至 32 个字符的昵称。</value>
+  </data>
+  <data name="ChangeProfileNicknameHeading" xml:space="preserve">
+    <value>修改 {0} 档案昵称</value>
+  </data>
+  <data name="SetProfileNicknameHeading" xml:space="preserve">
+    <value>设置 {0} 档案昵称</value>
+  </data>
+  <data name="ProfileNicknameNote" xml:space="preserve">
+    <value>重新分配令牌时，昵称会随令牌转移。解绑令牌会清除昵称。以上操作不会更改游戏内的角色名。</value>
+  </data>
+  <data name="ProfileNicknameHelp" xml:space="preserve">
+    <value>昵称长度为 1 至 32 个字符，令牌解绑前可以修改。</value>
+  </data>
+  <data name="ShowFloatingRaidTimer" xml:space="preserve">
+    <value>显示悬浮战局计时器</value>
+  </data>
+  <data name="FloatingTimerDescription" xml:space="preserve">
+    <value>进入战局后，Tarkov Monitor 会显示一个可拖动的悬浮计时器。打开“计时器”页面时，悬浮计时器会自动隐藏。</value>
+  </data>
+  <data name="DisplayedTimers" xml:space="preserve">
+    <value>计时器显示项</value>
+  </data>
+  <data name="ElapsedRaidTime" xml:space="preserve">
+    <value>战局已用时间</value>
+  </data>
+  <data name="RunthroughRemaining" xml:space="preserve">
+    <value>匆匆撤离倒计时</value>
+  </data>
+  <data name="KeepOneTimerSelected" xml:space="preserve">
+    <value>请至少选择一项。悬浮面板不支持显示 Scav 冷却时间。</value>
+  </data>
+  <data name="RetiredServicePart1" xml:space="preserve">
+    <value>Tarkov Monitor 已停止支持 TarkovTracker.io。请改用 </value>
+  </data>
+  <data name="RetiredServicePart2" xml:space="preserve">
+    <value> 继续追踪任务进度。</value>
+  </data>
+  <data name="NoEftProfileDetected" xml:space="preserve">
+    <value>未检测到 EFT 档案。</value>
+  </data>
+  <data name="TrackerAutoManageBold" xml:space="preserve">
+    <value>Tarkov Monitor 会自动管理 API 令牌。</value>
+  </data>
+  <data name="TrackerAutoManageRest" xml:space="preserve">
+    <value>手动调整分配前，请确认 EFT 档案与游戏模式的对应关系。</value>
+  </data>
+  <data name="PendingDrawerBold" xml:space="preserve">
+    <value>令牌已验证，尚未分配。</value>
+  </data>
+  <data name="PendingDrawerRest" xml:space="preserve">
+    <value>如果只有一个可用令牌，Tarkov Monitor 会在首次识别到账户、档案和游戏模式后，将令牌自动分配给该档案。如果有多个可用令牌，或你曾主动解绑令牌，请点击“分配”手动选择档案。</value>
+  </data>
+  <data name="NoUnassignedTokenStored" xml:space="preserve">
+    <value>暂无未分配的 API 令牌。</value>
+  </data>
+  <data name="AutoAssignBlockedTitle" xml:space="preserve">
+    <value>此令牌不会自动分配给原账户。</value>
+  </data>
+  <data name="PreviouslySavedKey" xml:space="preserve">
+    <value>之前保存的 TarkovTracker.org 令牌</value>
+  </data>
+  <data name="BoundDrawerBold" xml:space="preserve">
+    <value>已验证并分配。</value>
+  </data>
+  <data name="BoundDrawerRest" xml:space="preserve">
+    <value>无需进一步操作。Tarkov Monitor 会根据当前 EFT 账户、档案和游戏模式使用对应的令牌。如果因切换账户等原因分配有误，请点击“编辑”，再选择“重新分配”。你也可以随时设置或修改账户和档案昵称。</value>
+  </data>
+  <data name="NoAssignedTokens" xml:space="preserve">
+    <value>尚未分配任何 TarkovTracker.org API 令牌。</value>
+  </data>
+  <data name="FilterByNicknameOrAccountId" xml:space="preserve">
+    <value>按昵称或账户 ID 筛选</value>
+  </data>
+  <data name="NoAccountsMatchFilter" xml:space="preserve">
+    <value>没有符合条件的账户。</value>
+  </data>
+  <data name="QuarantinedKeyInactive" xml:space="preserve">
+    <value>已保存的记录无效或无法唯一确定对应档案，此令牌已停用。</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="InstalledVersion" xml:space="preserve">
+    <value>当前版本：{0}</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="UpToDateMessage" xml:space="preserve">
+    <value>Tarkov Monitor {0} 已是最新版本。</value>
+  </data>
+  <data name="OrgKeyChangesBlockedReason" xml:space="preserve">
+    <value>请先修复 TarkovTracker.org 令牌存储，再修改已保存的令牌或档案。</value>
+  </data>
+  <data name="AllModesHaveUnassigned" xml:space="preserve">
+    <value>PVE、Regular (PVP) 和 Seasonal 三种模式下均有待分配的令牌。</value>
+  </data>
+  <data name="PendingAssignBlockedRecord" xml:space="preserve">
+    <value>请先移除或修复这条记录，再分配令牌。</value>
+  </data>
+  <data name="ManualAssignmentOnlyLong" xml:space="preserve">
+    <value>仅限手动分配：此令牌不会自动分配给原 EFT 账户。请点击“分配”，选择账户、档案和游戏模式。</value>
+  </data>
+  <data name="ManualAssignmentRequiredConflict" xml:space="preserve">
+    <value>当前有多个 {0} 令牌待分配，已暂停该模式的自动分配。请手动选择档案。</value>
+  </data>
+  <data name="ReadPastLogsTitle" xml:space="preserve">
+    <value>读取历史日志</value>
+  </data>
+  <data name="ImportDialogTitle" xml:space="preserve">
+    <value>导入 TarkovTracker.org API 令牌</value>
+  </data>
+  <data name="ImportedAutoAssigned" xml:space="preserve">
+    <value>{0} TarkovTracker.org API 令牌已导入并通过验证，现已自动分配给当前 EFT 档案。</value>
+  </data>
+  <data name="ImportedUnassigned" xml:space="preserve">
+    <value>{0} TarkovTracker.org API 令牌已导入并通过验证。系统会将令牌自动分配给首个匹配的 EFT 档案，你也可以手动分配。</value>
+  </data>
+  <data name="NoEftProfilesFoundScanAgain" xml:space="preserve">
+    <value>未在历史日志中找到 EFT 档案。请先启动一次 EFT，再重新扫描。</value>
+  </data>
+  <data name="ScanOrgFoundSkeleton" xml:space="preserve">
+    <value>在历史日志中找到 {0} 个 EFT {1}，更新了 {2} 条档案{3}</value>
+  </data>
+  <data name="RecordSingular" xml:space="preserve">
+    <value>记录</value>
+  </data>
+  <data name="RecordPlural" xml:space="preserve">
+    <value>记录</value>
+  </data>
+  <data name="ScanOrgFailed" xml:space="preserve">
+    <value>无法扫描 EFT 档案：{0}</value>
+  </data>
+  <data name="CouldNotSwap" xml:space="preserve">
+    <value>无法交换 TarkovTracker.org API 令牌：{0}</value>
+  </data>
+  <data name="CouldNotReassign" xml:space="preserve">
+    <value>无法重新分配 TarkovTracker.org API 令牌：{0}</value>
+  </data>
+  <data name="CouldNotAssign" xml:space="preserve">
+    <value>无法分配 TarkovTracker.org API 令牌：{0}</value>
+  </data>
+  <data name="SetAccountNicknameTitle" xml:space="preserve">
+    <value>设置账户昵称</value>
+  </data>
+  <data name="ChangeAccountNicknameTitle" xml:space="preserve">
+    <value>更改账户昵称</value>
+  </data>
+  <data name="SavedAccountNickname" xml:space="preserve">
+    <value>TarkovTracker.org 账户昵称已设为“{0}”</value>
+  </data>
+  <data name="SaveAccountNicknameFailed" xml:space="preserve">
+    <value>无法保存账户昵称：{0}</value>
+  </data>
+  <data name="SetProfileNicknameTitle" xml:space="preserve">
+    <value>设置 {0} 档案昵称</value>
+  </data>
+  <data name="ChangeProfileNicknameTitle" xml:space="preserve">
+    <value>更改 {0} 档案昵称</value>
+  </data>
+  <data name="SavedProfileNickname" xml:space="preserve">
+    <value>{0} 档案昵称已设为“{1}”</value>
+  </data>
+  <data name="SaveProfileNicknameFailed" xml:space="preserve">
+    <value>无法保存档案昵称：{0}</value>
+  </data>
+  <data name="UnbindTokenTitle" xml:space="preserve">
+    <value>解绑 {0} API 令牌</value>
+  </data>
+  <data name="UnbindMessageNoNickname" xml:space="preserve">
+    <value>解绑后，令牌仍保存在“未分配”列表中。如果要在原 EFT 账户上再次使用此令牌，只能手动分配。</value>
+  </data>
+  <data name="UnbindMessageWithNickname" xml:space="preserve">
+    <value>解绑后，令牌仍保存在“未分配”列表中，档案昵称将被清除。如果要在原 EFT 账户上再次使用此令牌，只能手动分配。</value>
+  </data>
+  <data name="MovedToUnassigned" xml:space="preserve">
+    <value>已将通过验证的 {0} TarkovTracker.org API 令牌移至“未分配”列表。</value>
+  </data>
+  <data name="NicknameWasCleared" xml:space="preserve">
+    <value>档案昵称已清除。</value>
+  </data>
+  <data name="UnbindTokenFailed" xml:space="preserve">
+    <value>无法解绑 TarkovTracker.org API 令牌：{0}</value>
+  </data>
+  <data name="RemoveTokenTitle" xml:space="preserve">
+    <value>移除 {0} API 令牌</value>
+  </data>
+  <data name="DeleteTokenHeading" xml:space="preserve">
+    <value>确定要删除此 API 令牌吗？</value>
+  </data>
+  <data name="RemoveTokenMessage" xml:space="preserve">
+    <value>此操作会删除本机 Tarkov Monitor 保存的令牌。如需再次使用，请重新导入。</value>
+  </data>
+  <data name="TokenAlreadyRemoved" xml:space="preserve">
+    <value>此 TarkovTracker.org API 令牌已移除。</value>
+  </data>
+  <data name="RemovedBoundToken" xml:space="preserve">
+    <value>已从 Tarkov Monitor 移除通过验证的 {0} TarkovTracker.org API 令牌。</value>
+  </data>
+  <data name="RemovedUnboundToken" xml:space="preserve">
+    <value>已移除未分配的 {1} TarkovTracker.org API 令牌（{0}）。</value>
+  </data>
+  <data name="RemoveTokenFailed" xml:space="preserve">
+    <value>无法移除 TarkovTracker.org API 令牌：{0}</value>
+  </data>
+  <data name="ReassignedToken" xml:space="preserve">
+    <value>已重新分配通过验证的 {0} TarkovTracker.org API 令牌。</value>
+  </data>
+  <data name="NicknameMovedWithKey" xml:space="preserve">
+    <value>档案昵称已随令牌转移。</value>
+  </data>
+  <data name="SwappedTokens" xml:space="preserve">
+    <value>两个档案已互换通过验证的 {0} TarkovTracker.org API 令牌。</value>
+  </data>
+  <data name="NicknamesMovedWithKeys" xml:space="preserve">
+    <value>档案昵称也已随令牌互换。</value>
+  </data>
+  <data name="AssignedTokenManually" xml:space="preserve">
+    <value>已手动分配通过验证的 {0} TarkovTracker.org API 令牌。</value>
+  </data>
+  <data name="PreviousAccountId" xml:space="preserve">
+    <value>原账户 ID</value>
+  </data>
+  <data name="PreviousProfileId" xml:space="preserve">
+    <value>原档案 ID</value>
+  </data>
+  <data name="NewAccountId" xml:space="preserve">
+    <value>新账户 ID</value>
+  </data>
+  <data name="NewProfileId" xml:space="preserve">
+    <value>新档案 ID</value>
+  </data>
+  <data name="FirstAccountId" xml:space="preserve">
+    <value>第一个账户 ID</value>
+  </data>
+  <data name="FirstProfileId" xml:space="preserve">
+    <value>第一个档案 ID</value>
+  </data>
+  <data name="SecondAccountId" xml:space="preserve">
+    <value>第二个账户 ID</value>
+  </data>
+  <data name="SecondProfileId" xml:space="preserve">
+    <value>第二个档案 ID</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="AssignedProfiles" xml:space="preserve">
+    <value>已分配令牌的档案</value>
+  </data>
+  <data name="EftAccountDetailsTitle" xml:space="preserve">
+    <value>EFT 账户详情</value>
+  </data>
+  <data name="CurrentAccountMarker" xml:space="preserve">
+    <value>• 当前账户</value>
+  </data>
+  <data name="ActiveProfileMarker" xml:space="preserve">
+    <value>• 当前档案</value>
+  </data>
+  <data name="LastActiveProfileMarker" xml:space="preserve">
+    <value>• 上次使用的档案</value>
+  </data>
+  <data name="ServiceChangeCancelled" xml:space="preserve">
+    <value>已取消切换 Tarkov Tracker 服务，恢复使用 {0}。原因：{1}</value>
+  </data>
+  <data name="ServiceChangeFailed" xml:space="preserve">
+    <value>切换 Tarkov Tracker 服务失败，原设置未能完全恢复。请重启 Tarkov Monitor 后再使用 Tarkov Tracker。切换失败原因：{0}。恢复失败原因：{1}</value>
+  </data>
+  <data name="TrackerProfileLoadFailed" xml:space="preserve">
+    <value>无法加载 Tarkov Tracker 档案。</value>
+  </data>
+  <data name="RestartToApplyLanguage" xml:space="preserve">
+    <value>请重启 Tarkov Monitor 以完成语言切换。</value>
+  </data>
+  <data name="SelectLogsFolderDescription" xml:space="preserve">
+    <value>请选择《逃离塔科夫》的日志文件夹。</value>
+  </data>
+  <data name="LogsFolderLocateFailed" xml:space="preserve">
+    <value>找不到 EFT 的默认日志文件夹。</value>
+  </data>
+  <data name="LogsFolderPickerFailed" xml:space="preserve">
+    <value>无法打开选择 EFT 日志文件夹的对话框。</value>
+  </data>
+  <data name="EditTokenTitle" xml:space="preserve">
+    <value>编辑 {0} API 令牌</value>
+  </data>
+  <data name="RepairNicknameBlockedBindings" xml:space="preserve">
+    <value>请先修复或移除无效的档案绑定，再设置账户昵称。</value>
+  </data>
+  <data name="ImportApiToken" xml:space="preserve">
+    <value>导入 API 令牌</value>
+  </data>
+  <data name="WindowControls" xml:space="preserve">
+    <value>窗口控制</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="Maximize" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="CollapseNavigation" xml:space="preserve">
+    <value>收起导航栏</value>
+  </data>
+  <data name="RaidTimers" xml:space="preserve">
+    <value>战局计时器</value>
+  </data>
+  <data name="ResetTimerPosition" xml:space="preserve">
+    <value>重置计时器位置</value>
+  </data>
+  <data name="ExpandTimerPanel" xml:space="preserve">
+    <value>展开计时器面板</value>
+  </data>
+  <data name="CollapseTimerPanel" xml:space="preserve">
+    <value>收起计时器面板</value>
+  </data>
+  <data name="CompactTimerElapsed" xml:space="preserve">
+    <value>已用</value>
+  </data>
+  <data name="CompactTimerRemaining" xml:space="preserve">
+    <value>剩余</value>
+  </data>
+  <data name="MediaControls" xml:space="preserve">
+    <value>媒体控制</value>
+  </data>
+  <data name="PauseMediaOnRaidStart" xml:space="preserve">
+    <value>进入战局时暂停媒体播放</value>
+  </data>
+  <data name="PauseMediaDescription" xml:space="preserve">
+    <value>进入战局时自动调低音量并暂停音乐，离开战局后恢复播放。</value>
+  </data>
+  <data name="Mp3FilesFilter" xml:space="preserve">
+    <value>MP3 文件 (*.mp3)|*.mp3</value>
+  </data>
+  <data name="SelectSoundRaidStart" xml:space="preserve">
+    <value>选择战局开始提示音</value>
+  </data>
+  <data name="SelectSoundMatchFound" xml:space="preserve">
+    <value>选择匹配成功提示音</value>
+  </data>
+  <data name="SelectSoundTaskRestart" xml:space="preserve">
+    <value>选择任务重启提示音</value>
+  </data>
+  <data name="SelectSoundRunthrough" xml:space="preserve">
+    <value>选择匆匆撤离倒计时结束提示音</value>
+  </data>
+  <data name="SelectSoundAirFilterOn" xml:space="preserve">
+    <value>选择空气过滤器开启提示音</value>
+  </data>
+  <data name="SelectSoundAirFilterOff" xml:space="preserve">
+    <value>选择空气过滤器关闭提示音</value>
+  </data>
+  <data name="SelectSoundScavAvailable" xml:space="preserve">
+    <value>选择 Scav 冷却结束提示音</value>
+  </data>
+  <data name="CustomSoundRemoveFailed" xml:space="preserve">
+    <value>无法移除自定义提示音</value>
+  </data>
+  <data name="FloatingTimerPanel" xml:space="preserve">
+    <value>悬浮计时器面板</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="TimersShown" xml:space="preserve">
+    <value>当前显示：{0}</value>
+  </data>
+  <data name="LogActions" xml:space="preserve">
+    <value>日志操作</value>
+  </data>
+  <data name="ProcessCustomLogData" xml:space="preserve">
+    <value>处理自定义日志数据</value>
+  </data>
+  <data name="LogType" xml:space="preserve">
+    <value>日志类型</value>
+  </data>
+  <data name="LogTypeHelper" xml:space="preserve">
+    <value>选择由哪个 GameWatcher 监视器处理此日志</value>
+  </data>
+  <data name="LogData" xml:space="preserve">
+    <value>日志数据</value>
+  </data>
+  <data name="NoEftProfileLoaded" xml:space="preserve">
+    <value>尚未加载 EFT 档案。</value>
+  </data>
+  <data name="ReadPastLogsUnavailableWhileRunning" xml:space="preserve">
+    <value>《逃离塔科夫》运行时无法读取历史日志。请先关闭游戏，再导入任务进度。</value>
+  </data>
+  <data name="ReadPastLogsNotStartedRunning" xml:space="preserve">
+    <value>《逃离塔科夫》正在运行，尚未开始读取历史日志。请关闭游戏后重试。</value>
+  </data>
+  <data name="TrackerUnsupportedModeHistory" xml:space="preserve">
+    <value>Tarkov Tracker 不支持同步 {0} 的历史任务进度，未发送任何更新。</value>
+  </data>
+  <data name="ReadPastLogsRequiresOrg" xml:space="preserve">
+    <value>只有使用 TarkovTracker.org 才能读取历史日志。请在“设置”中切换 Tarkov Tracker 服务后重试。</value>
+  </data>
+  <data name="ReadPastLogsRequiresToken" xml:space="preserve">
+    <value>读取历史日志前，请先将已验证的 {0} TarkovTracker.org API 令牌分配给此 EFT 档案。</value>
+  </data>
+  <data name="ReadPastLogsCancelledStarted" xml:space="preserve">
+    <value>《逃离塔科夫》已启动，已取消读取历史日志。尚未开始处理日志。</value>
+  </data>
+  <data name="ReadPastLogsCancelledBeforeSend" xml:space="preserve">
+    <value>《逃离塔科夫》已启动，已取消读取历史日志。任务进度尚未发送。</value>
+  </data>
+  <data name="PastLogUpdatesCompileFailed" xml:space="preserve">
+    <value>无法汇总历史日志中的任务进度</value>
+  </data>
+  <data name="PastLogUpdatesSendFailed" xml:space="preserve">
+    <value>无法发送历史日志中的任务进度</value>
+  </data>
+  <data name="PastLogUpdatedTasks" xml:space="preserve">
+    <value>所选日志中共有 {1} 个任务，已更新其中 {0} 个。</value>
+  </data>
+  <data name="PastLogCheckedTasks" xml:space="preserve">
+    <value>已检查所选日志中的 {0} 个任务，Tarkov Tracker 中的进度已是最新。</value>
+  </data>
+  <data name="NoNewLogEntries" xml:space="preserve">
+    <value>Tarkov Monitor 启动后尚未收到新日志。</value>
+  </data>
+  <data name="ProtectedValueAriaSuffix" xml:space="preserve">
+    <value>（将焦点移到此处即可查看隐藏内容）</value>
+  </data>
+  <data name="ProtectedValueHidden" xml:space="preserve">
+    <value>已隐藏，鼠标悬停即可查看</value>
+  </data>
+  <data name="InfoTitle" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="TrackerOrgStorageUnreadable" xml:space="preserve">
+    <value>无法读取 TarkovTracker.org 令牌数据。原始数据已保留，修复前无法修改令牌。{0}</value>
+  </data>
+  <data name="TrackerOrgTokenProtectionFailed" xml:space="preserve">
+    <value>无法为当前 Windows 用户加密 TarkovTracker.org API 令牌。原始数据已保留，修复令牌存储前无法修改令牌。{0}</value>
+  </data>
+  <data name="TrackerSingletonKeyUndecryptable" xml:space="preserve">
+    <value>无法解密旧版 TarkovTracker 单独保存的令牌。修复令牌存储前，无法使用该令牌。{0}</value>
+  </data>
+  <data name="TrackerLegacyKeysProtectionFailed" xml:space="preserve">
+    <value>无法为当前 Windows 用户加密旧版 TarkovTracker 令牌。原始数据已保留。{0}</value>
+  </data>
+  <data name="TrackerSettingUnreadable" xml:space="preserve">
+    <value>无法读取 Tarkov Tracker 的存储设置“{0}”。Tarkov Monitor 已保留原始数据，不会覆盖这项设置。修复前，{1}。</value>
+  </data>
+  <data name="TrackerLegacyIoDisabled" xml:space="preserve">
+    <value>无法修改旧版 TarkovTracker.io 令牌，也无法按档案恢复 TarkovTracker.org 令牌</value>
+  </data>
+  <data name="TrackerOrgRecoveryUnavailable" xml:space="preserve">
+    <value>无法恢复之前保存的 TarkovTracker.org 令牌</value>
+  </data>
+  <data name="TrackerTokenFormatInvalid" xml:space="preserve">
+    <value>TarkovTracker.org API 令牌格式无效</value>
+  </data>
+  <data name="TrackerTokenMismatchReturned" xml:space="preserve">
+    <value>TarkovTracker 返回的 API 令牌与提交的令牌不一致</value>
+  </data>
+  <data name="TrackerUnsupportedGameMode" xml:space="preserve">
+    <value>TarkovTracker 返回的游戏模式暂不受支持，无法使用此 API 令牌</value>
+  </data>
+  <data name="TrackerPrefixMismatch" xml:space="preserve">
+    <value>此 API 令牌的模式前缀为 {0}，但 TarkovTracker 返回的验证结果为 {1}</value>
+  </data>
+  <data name="TrackerServiceChanged" xml:space="preserve">
+    <value>Tarkov Tracker 服务已切换。请切换回 TarkovTracker.org 后重试。</value>
+  </data>
+  <data name="AssignOrRemoveBeforeImport" xml:space="preserve">
+    <value>已有一个 {0} API 令牌待分配。请先分配或移除该令牌，再导入新令牌。</value>
+  </data>
+  <data name="TrackerTokenAlreadySaved" xml:space="preserve">
+    <value>本机已保存此 {0} API 令牌</value>
+  </data>
+  <data name="TrackerTokenNoWritePermission" xml:space="preserve">
+    <value>此 API 令牌有效，但没有写入权限</value>
+  </data>
+  <data name="TrackerAnotherPendingAdded" xml:space="preserve">
+    <value>导入期间新增了一个待分配的 {0} API 令牌</value>
+  </data>
+  <data name="TrackerPendingTokenNotFound" xml:space="preserve">
+    <value>找不到待分配的 API 令牌</value>
+  </data>
+  <data name="TrackerSavedModeMismatch" xml:space="preserve">
+    <value>本地记录的游戏模式与 API 令牌验证结果不一致</value>
+  </data>
+  <data name="TrackerPendingTokenChanged" xml:space="preserve">
+    <value>分配过程中，待分配的 API 令牌已更改</value>
+  </data>
+  <data name="TrackerTokenNotFound" xml:space="preserve">
+    <value>未找到已保存的 API 令牌</value>
+  </data>
+  <data name="AssignOrRemoveBeforeUnbind" xml:space="preserve">
+    <value>已有一个 {0} API 令牌待分配。请先分配或移除该令牌，再解绑其他令牌。</value>
+  </data>
+  <data name="TrackerRecoverySourceChanged" xml:space="preserve">
+    <value>原有 API 令牌发生变化，无法更新恢复来源</value>
+  </data>
+  <data name="TrackerOrgStorageNeedsRepair" xml:space="preserve">
+    <value>TarkovTracker.org 令牌存储异常，修复后才能修改令牌。无法读取的原始数据已保留。</value>
+  </data>
+  <data name="TrackerProfileChangedSelectAgain" xml:space="preserve">
+    <value>所选 EFT 档案已更改。请重新选择匹配的档案后重试。</value>
+  </data>
+  <data name="TrackerPasteTokenFirst" xml:space="preserve">
+    <value>请先粘贴 TarkovTracker.org API 令牌，再进行验证</value>
+  </data>
+  <data name="TrackerTokenHasSpaces" xml:space="preserve">
+    <value>API 令牌的开头或末尾有空格。请直接从 TarkovTracker.org 复制后重试。</value>
+  </data>
+  <data name="TrackerTokenNonAscii" xml:space="preserve">
+    <value>API 令牌包含非 ASCII 字符。请直接从 TarkovTracker.org 复制，不要手动输入或修改。</value>
+  </data>
+  <data name="TrackerTokenFormatExpected" xml:space="preserve">
+    <value>API 令牌格式有误。令牌应以 PVP_、PVE_ 或 SZN_ 开头，后接 18 位十六进制标识符。请直接从 TarkovTracker.org 复制后重试。</value>
+  </data>
+  <data name="TrackerVerifyCooldown" xml:space="preserve">
+    <value>请在 {0} 秒后再验证其他 API 令牌</value>
+  </data>
+  <data name="TrackerVerifyInProgress" xml:space="preserve">
+    <value>正在验证另一个 API 令牌，请稍候</value>
+  </data>
+  <data name="TrackerNoEftProfile" xml:space="preserve">
+    <value>尚未加载 EFT 档案，请先启动《逃离塔科夫》</value>
+  </data>
+  <data name="TrackerLegacyStorageUnreadable" xml:space="preserve">
+    <value>无法读取旧版 Tarkov Tracker 令牌数据，原始数据未被覆盖</value>
+  </data>
+  <data name="TrackerOrgTokenOnLegacyService" xml:space="preserve">
+    <value>这是 TarkovTracker.org 的 API 令牌。请切换到 TarkovTracker.org 后再恢复或管理令牌。</value>
+  </data>
+  <data name="TrackerIoRetired" xml:space="preserve">
+    <value>Tarkov Monitor 已停止支持 TarkovTracker.io。请切换到 TarkovTracker.org。</value>
+  </data>
+  <data name="TrackerTokenModeMismatchActive" xml:space="preserve">
+    <value>当前 API 令牌与 EFT 游戏模式不匹配</value>
+  </data>
+  <data name="OrgStoreVerifiedPrefixMismatch" xml:space="preserve">
+    <value>API 令牌验证结果与游戏模式前缀不符</value>
+  </data>
+  <data name="OrgStoreTokenProfileMismatch" xml:space="preserve">
+    <value>此 {0} API 令牌与所选的 {1} 档案不匹配</value>
+  </data>
+  <data name="OrgStoreTokenAlreadyAssigned" xml:space="preserve">
+    <value>此 API 令牌已分配</value>
+  </data>
+  <data name="OrgStoreTokenMustBeVerified" xml:space="preserve">
+    <value>请先验证此 API 令牌，再进行分配</value>
+  </data>
+  <data name="OrgStoreRecordMustBeRepaired" xml:space="preserve">
+    <value>请先修复此 API 令牌的记录，再分配令牌</value>
+  </data>
+  <data name="OrgStoreTokenCannotAssignProfile" xml:space="preserve">
+    <value>无法将此 {0} API 令牌分配给所选的 {1} 档案</value>
+  </data>
+  <data name="OrgStoreTokenDecryptFailed" xml:space="preserve">
+    <value>有一个已保存的 TarkovTracker.org API 令牌无法解密</value>
+  </data>
+  <data name="OrgStoreTokenNotAssigned" xml:space="preserve">
+    <value>此 API 令牌未分配</value>
+  </data>
+  <data name="OrgStoreTokenAlreadyAssignedToProfile" xml:space="preserve">
+    <value>此 API 令牌已分配给该档案</value>
+  </data>
+  <data name="OrgStoreProfileHasIncompatibleToken" xml:space="preserve">
+    <value>所选档案已有一个不兼容的 API 令牌</value>
+  </data>
+  <data name="OrgStoreTokenAlreadyUnassigned" xml:space="preserve">
+    <value>此 API 令牌已处于未分配状态</value>
+  </data>
+  <data name="OrgStoreAssignBeforeNickname" xml:space="preserve">
+    <value>设置档案昵称前，请先分配此 API 令牌</value>
+  </data>
+  <data name="NicknameRangeError" xml:space="preserve">
+    <value>请输入 1 至 32 个字符的昵称</value>
+  </data>
+  <data name="OrgStoreAssignAccountBeforeNickname" xml:space="preserve">
+    <value>请先为此账户分配 API 令牌，再设置账户昵称</value>
+  </data>
+  <data name="OrgStoreProfileNotInList" xml:space="preserve">
+    <value>已保存的档案列表中找不到所选 EFT 档案。请重新扫描档案后重试。</value>
+  </data>
+  <data name="OrgStoreBindingOccupied" xml:space="preserve">
+    <value>所选 EFT 账户、档案和游戏模式已关联一个 API 令牌。请先重新分配、解绑或移除原令牌，再分配新令牌。</value>
+  </data>
+  <data name="OrgStoreValueEmpty" xml:space="preserve">
+    <value>存储值为空</value>
+  </data>
+  <data name="OrgStoreValueNull" xml:space="preserve">
+    <value>存储值为 null</value>
+  </data>
+  <data name="OrgStoreValueNullKeyOrValue" xml:space="preserve">
+    <value>存储数据中有键或值为 null</value>
+  </data>
+  <data name="OrgStoreUnsupportedVersion" xml:space="preserve">
+    <value>不支持存储格式版本 {0}</value>
+  </data>
+  <data name="OrgStoreKeyListNull" xml:space="preserve">
+    <value>令牌列表为 null</value>
+  </data>
+  <data name="OrgStoreKeyListNullRecord" xml:space="preserve">
+    <value>令牌列表中有记录为 null</value>
+  </data>
+  <data name="OrgStoreKeyNoId" xml:space="preserve">
+    <value>有一条令牌记录缺少标识符</value>
+  </data>
+  <data name="OrgStoreKeyDuplicateIds" xml:space="preserve">
+    <value>已保存的令牌中有重复的标识符</value>
+  </data>
+  <data name="OrgStoreNicknameInvalid" xml:space="preserve">
+    <value>有一条档案昵称记录无效</value>
+  </data>
+  <data name="OrgStoreAccountNicknameConflict" xml:space="preserve">
+    <value>账户 {0} 保存了多个不同的昵称</value>
+  </data>
+  <data name="OrgStoreAccountListNull" xml:space="preserve">
+    <value>账户列表为 null</value>
+  </data>
+  <data name="OrgStoreAccountListNullRecord" xml:space="preserve">
+    <value>账户列表中有记录为 null</value>
+  </data>
+  <data name="OrgStoreAccountDuplicateIds" xml:space="preserve">
+    <value>账户列表中有重复的账户 ID</value>
+  </data>
+  <data name="OrgStoreAccountNicknameInvalid" xml:space="preserve">
+    <value>有一条账户昵称记录无效</value>
+  </data>
+  <data name="OrgStoreProfileListNull" xml:space="preserve">
+    <value>档案列表为 null</value>
+  </data>
+  <data name="OrgStoreProfileListNullRecord" xml:space="preserve">
+    <value>档案列表中有记录为 null</value>
+  </data>
+  <data name="ProtectedValueDecryptFailed" xml:space="preserve">
+    <value>无法解密一项受保护的 TarkovTracker 设置</value>
+  </data>
+  <data name="TrackerProfileRetrievalFailed" xml:space="preserve">
+    <value>无法获取 Tarkov Tracker 档案，请复制诊断信息查看详情。</value>
+  </data>
+  <data name="TrackerTokenValidationFailed" xml:space="preserve">
+    <value>Tarkov Tracker 令牌验证失败，请复制诊断信息查看详情。</value>
+  </data>
+  <data name="NotificationActionFailed" xml:space="preserve">
+    <value>无法完成通知中的操作。</value>
+  </data>
+  <data name="NotificationSelectionFailed" xml:space="preserve">
+    <value>无法完成通知中的选择操作。</value>
   </data>
 </root>
