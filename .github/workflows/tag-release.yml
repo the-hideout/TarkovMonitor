@@ -4,9 +4,24 @@ on:
   push:
     tags:
       - '\d+\.\d+\.\d+\.\d+'
+  # Called by draft-release.yml, which needs the tag created here: tags created
+  # with GITHUB_TOKEN do not trigger the push event above.
+  workflow_call:
+    inputs:
+      tag:
+        description: Tag to create and release
+        required: true
+        type: string
+      draft:
+        description: Leave the release as a draft
+        default: false
+        type: boolean
 
 permissions:
   contents: write
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   upload:
@@ -32,8 +47,8 @@ jobs:
             --self-contained `
             --runtime win-x64 `
             -p:PublishSingleFile=true `
-            -p:Version=${{ github.ref_name }} `
-            -p:AssemblyVersion=${{ github.ref_name }} `
+            "-p:Version=$Env:RELEASE_TAG" `
+            "-p:AssemblyVersion=$Env:RELEASE_TAG" `
             --output "$Env:GITHUB_WORKSPACE\publish"
 
       - name: Verify published application
@@ -63,10 +78,28 @@ jobs:
 
           Write-Output "Created release archive: $archivePath"
 
+      # After the build, so that a failed build does not leave a tag behind.
+      # Fails if the tag already exists.
+      - name: Create tag
+        if: inputs.tag
+        shell: pwsh
+        run: |
+          gh api "repos/$Env:GITHUB_REPOSITORY/git/refs" `
+            -f "ref=refs/tags/$Env:RELEASE_TAG" `
+            -f "sha=$Env:GITHUB_SHA"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not create tag $Env:RELEASE_TAG"
+          }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # pin@v3.0.2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: TarkovMonitor.zip
+          draft: ${{ inputs.draft || false }}
           prerelease: true
           fail_on_unmatched_files: true
           generate_release_notes: true
