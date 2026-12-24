@@ -249,7 +249,8 @@
                     var savedTaskStatus = TarkovTracker.GetTaskStatus(taskProgress);
                     if (kvp.Value == savedTaskStatus ||
                         (kvp.Value == TarkovMonitor.TaskStatus.Started &&
-                         savedTaskStatus == TarkovMonitor.TaskStatus.Finished))
+                         savedTaskStatus == TarkovMonitor.TaskStatus.Finished) ||
+                        (kvp.Value == TarkovMonitor.TaskStatus.Failed && task.restartable))
                     {
                         continue;
                     }

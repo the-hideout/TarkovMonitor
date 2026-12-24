@@ -1915,6 +1915,14 @@ namespace TarkovMonitor
 
         private static readonly SemaphoreSlim taskWriteGate = new(1, 1);
 
+        // Restartable tasks that failed during this activation. EFT restarts them
+        // after the raid, so neither the failure nor its restart is sent.
+        private static readonly HashSet<string> autoRestartTasks = new();
+        private static long autoRestartGeneration;
+
+        private static bool IsRestartable(string questId) =>
+            TarkovDev.Tasks.Find(task => task.id == questId)?.restartable == true;
+
         private static async Task SendOrderedTaskStatus(ActiveRequest request, string questId, TaskStatus status)
         {
             await taskWriteGate.WaitAsync(request.CancellationToken);
@@ -1926,8 +1934,20 @@ namespace TarkovMonitor
                     {
                         throw new InvalidOperationException("Tarkov Tracker profile changed before the task update could be sent");
                     }
+                    if (autoRestartGeneration != request.Generation)
+                    {
+                        autoRestartTasks.Clear();
+                        autoRestartGeneration = request.Generation;
+                    }
+                    if (status == TaskStatus.Failed && IsRestartable(questId))
+                    {
+                        autoRestartTasks.Add(questId);
+                        return;
+                    }
+                    var storedStatus = GetTaskStatus(Progress.data.tasksProgress.Find(task => task.id == questId));
                     if (status == TaskStatus.Started &&
-                        GetTaskStatus(Progress.data.tasksProgress.Find(task => task.id == questId)) == TaskStatus.Finished)
+                        (storedStatus == TaskStatus.Finished ||
+                         (autoRestartTasks.Remove(questId) && storedStatus != TaskStatus.Failed)))
                     {
                         return;
                     }
